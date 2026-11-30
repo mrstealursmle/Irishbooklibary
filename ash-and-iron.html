@@ -1,0 +1,4093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>ash &amp; iron — poems by irish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --desk-bg-inner: #2c241d;
+    --desk-bg-mid: #171310;
+    --desk-bg-outer: #0b0908;
+    --paper: #f5f0e6;
+    --paper-shade: #e7decb;
+    --paper-edge: #dfd4be;
+    --ink: #1a1917;
+    --ink-soft: #59544c;
+    --ink-faint: #8e877b;
+    --cover-bg: #121110;
+    --cover-board: #0d0c0b;
+    --cover-accent: #d9cbb3;
+    --cover-muted: #8a8072;
+    --seal-red: #6e2620;
+    --ribbon: #6d211d;
+    --serif: 'EB Garamond', Georgia, serif;
+    --display: 'Cormorant Garamond', Georgia, serif;
+    --mono: 'Space Mono', monospace;
+
+    /* Logical base dimensions of a 5.5 x 8.5 in printed book page */
+    --base-w: 528;
+    --base-h: 816;
+    /* Dynamically computed by JS to fit any screen cleanly */
+    --book-scale: 0.72;
+    --page-w: calc(528px * var(--book-scale));
+    --page-h: calc(816px * var(--book-scale));
+    --left-stack: 0px;
+    --right-stack: 12px;
+  }
+
+  body.theme-white {
+    --desk-bg-inner: #36332f;
+    --desk-bg-mid: #22201e;
+    --desk-bg-outer: #141312;
+    --paper: #fcfbf8;
+    --paper-shade: #eceae4;
+    --paper-edge: #e2dfd7;
+  }
+
+  body.theme-night {
+    --desk-bg-inner: #1a1714;
+    --desk-bg-mid: #0e0d0c;
+    --desk-bg-outer: #050504;
+    --paper: #191817;
+    --paper-shade: #11100f;
+    --paper-edge: #2c2925;
+    --ink: #e8e1d5;
+    --ink-soft: #a89f91;
+    --ink-faint: #756d62;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--desk-bg-outer);
+    color: var(--ink);
+    font-family: var(--serif);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    user-select: none;
+  }
+
+  /* ===== READING DESK ENVIRONMENT ===== */
+  .desk-environment {
+    position: relative;
+    width: 100vw;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(ellipse 75% 65% at 50% 45%, var(--desk-bg-inner) 0%, var(--desk-bg-mid) 56%, var(--desk-bg-outer) 100%);
+    overflow: hidden;
+  }
+
+  /* Subtle warm timber / archival desk grain */
+  .desk-environment::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(92deg, rgba(255,255,255,0.008) 0px, rgba(255,255,255,0.008) 2px, transparent 2px, transparent 11px),
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 4px);
+    opacity: 0.9;
+  }
+
+  /* Soft reading-lamp vignette */
+  .desk-environment::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 130px rgba(0, 0, 0, 0.78);
+  }
+
+  /* ===== DISCREET FLOATING ARCHIVE CONTROLS ===== */
+  .corner-title {
+    position: fixed;
+    top: 18px;
+    left: 20px;
+    z-index: 600;
+    font-family: var(--display);
+    font-size: 16px;
+    letter-spacing: 0.14em;
+    color: rgba(235, 224, 206, 0.62);
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .corner-title span {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(217, 203, 179, 0.36);
+    margin-left: 8px;
+  }
+
+  .corner-actions {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .desk-pill-btn {
+    background: rgba(16, 14, 12, 0.68);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(217, 203, 179, 0.2);
+    color: rgba(242, 232, 217, 0.88);
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .desk-pill-btn:hover {
+    background: rgba(217, 203, 179, 0.16);
+    border-color: rgba(217, 203, 179, 0.45);
+    color: #ffffff;
+  }
+
+  .desk-pill-btn.icon-only {
+    width: 36px;
+    padding: 0;
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+
+  /* ===== 3D PHYSICAL HARDCOVER BOOK STAGE ===== */
+  .book-viewport {
+    position: relative;
+    z-index: 10;
+    perspective: 2400px;
+    perspective-origin: 50% 48%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 34px;
+    touch-action: pan-y;
+  }
+
+  .physical-book {
+    position: relative;
+    width: calc(var(--page-w) * 2);
+    height: var(--page-h);
+    transform-style: preserve-3d;
+    transition: transform 0.72s cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+
+  /* Closed Front Cover centers the right half on the desk */
+  .physical-book.state-closed-front {
+    transform: translateX(-25%);
+  }
+
+  /* Closed Back Cover centers the left half on the desk */
+  .physical-book.state-closed-back {
+    transform: translateX(25%);
+  }
+
+  /* Single-page pocket book mode for mobile / narrow screens */
+  .physical-book.single-mode {
+    width: var(--page-w);
+    transform: translateX(0) !important;
+  }
+
+  /* Deep grounded cast shadow underneath the book */
+  .book-desk-shadow {
+    position: absolute;
+    inset: 6px -6px -14px -6px;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.45) 60%, transparent 80%);
+    filter: blur(18px);
+    transform: translateZ(-20px);
+    pointer-events: none;
+    transition: opacity 0.45s, left 0.55s, right 0.55s;
+  }
+
+  .physical-book.state-closed-front:not(.single-mode) .book-desk-shadow {
+    left: 48%;
+    right: -12px;
+  }
+
+  .physical-book.state-closed-back:not(.single-mode) .book-desk-shadow {
+    left: -12px;
+    right: 48%;
+  }
+
+  /* Hardcover cloth board overhang visible behind open pages */
+  .hardcover-board {
+    position: absolute;
+    top: -7px;
+    bottom: -7px;
+    left: -9px;
+    right: -9px;
+    background: linear-gradient(90deg, #171513 0%, #0d0c0b 48%, #070606 50%, #0d0c0b 52%, #171513 100%);
+    border-radius: 5px;
+    box-shadow:
+      0 24px 48px rgba(0, 0, 0, 0.68),
+      0 4px 10px rgba(0, 0, 0, 0.5),
+      inset 0 0 0 1px rgba(217, 203, 179, 0.14);
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 0;
+  }
+
+  .physical-book.state-closed-front .hardcover-board,
+  .physical-book.state-closed-back .hardcover-board,
+  .physical-book.single-mode .hardcover-board {
+    opacity: 0;
+  }
+
+  /* Realistic 3D layered paper-edge stacks */
+  .paper-stack-left,
+  .paper-stack-right {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    pointer-events: none;
+    z-index: 2;
+    transition: width 0.35s ease, opacity 0.35s ease;
+  }
+
+  .paper-stack-left {
+    right: 100%;
+    width: var(--left-stack);
+    background: repeating-linear-gradient(90deg, var(--paper-edge) 0px, var(--paper-edge) 1px, var(--paper-shade) 1px, var(--paper-shade) 2.5px);
+    box-shadow: inset -4px 0 6px rgba(0,0,0,0.22), -2px 2px 6px rgba(0,0,0,0.35);
+    border-radius: 2px 0 0 2px;
+  }
+
+  .paper-stack-right {
+    left: 100%;
+    width: var(--right-stack);
+    background: repeating-linear-gradient(90deg, var(--paper-edge) 0px, var(--paper-edge) 1px, var(--paper-shade) 1px, var(--paper-shade) 2.5px);
+    box-shadow: inset 4px 0 6px rgba(0,0,0,0.22), 2px 2px 6px rgba(0,0,0,0.35);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .physical-book.state-closed-front .paper-stack-left,
+  .physical-book.state-closed-front .paper-stack-right,
+  .physical-book.state-closed-back .paper-stack-left,
+  .physical-book.state-closed-back .paper-stack-right,
+  .physical-book.single-mode .paper-stack-left {
+    opacity: 0;
+  }
+
+  /* Crimson silk bookmark ribbon tucked at the spine */
+  .silk-ribbon {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 44px;
+    background: linear-gradient(90deg, #4b1512 0%, #822823 45%, #5d1b17 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+    z-index: 30;
+    pointer-events: none;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
+    transition: opacity 0.4s ease;
+  }
+
+  .physical-book.state-closed-front .silk-ribbon,
+  .physical-book.state-closed-back .silk-ribbon,
+  .physical-book.single-mode .silk-ribbon {
+    opacity: 0;
+  }
+
+  /* ===== STATIC LEFT & RIGHT PAGE SLOTS ===== */
+  .book-slot {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 5;
+    cursor: pointer;
+  }
+
+  .book-slot.slot-left {
+    left: 0;
+    border-radius: 3px 0 0 3px;
+  }
+
+  .book-slot.slot-right {
+    left: 50%;
+    border-radius: 0 3px 3px 0;
+  }
+
+  .physical-book.single-mode .book-slot.slot-left {
+    display: none;
+  }
+
+  .physical-book.single-mode .book-slot.slot-right {
+    left: 0;
+    width: 100%;
+    border-radius: 3px 6px 6px 3px;
+    box-shadow: 0 20px 44px rgba(0,0,0,0.65);
+  }
+
+  .book-slot.is-empty {
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* Subtle page-corner peel hover cue */
+  .corner-hint {
+    position: absolute;
+    bottom: 0;
+    width: 54px;
+    height: 54px;
+    pointer-events: none;
+    z-index: 25;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .slot-right .corner-hint {
+    right: 0;
+    background: linear-gradient(315deg, rgba(0,0,0,0.14) 0%, rgba(255,255,255,0.45) 45%, transparent 52%);
+    border-top-left-radius: 100%;
+  }
+
+  .slot-left .corner-hint {
+    left: 0;
+    background: linear-gradient(45deg, rgba(0,0,0,0.14) 0%, rgba(255,255,255,0.45) 45%, transparent 52%);
+    border-top-right-radius: 100%;
+  }
+
+  .book-slot:hover .corner-hint {
+    opacity: 1;
+  }
+
+  /* ===== 3D ANIMATED FLIPPING LEAF LAYER ===== */
+  .flip-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    z-index: 40;
+  }
+
+  .flip-leaf {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .physical-book.single-mode .flip-leaf {
+    left: 0;
+    width: 100%;
+  }
+
+  .leaf-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+    border-radius: 0 3px 3px 0;
+  }
+
+  .leaf-face.face-back {
+    transform: rotateY(180deg);
+    border-radius: 3px 0 0 3px;
+  }
+
+  .leaf-lighting {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 0.32s ease;
+  }
+
+  .face-front .leaf-lighting {
+    background: linear-gradient(90deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.06) 35%, rgba(255,255,255,0.16) 72%, rgba(0,0,0,0.14) 100%);
+  }
+
+  .face-back .leaf-lighting {
+    background: linear-gradient(270deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.06) 35%, rgba(255,255,255,0.16) 72%, rgba(0,0,0,0.14) 100%);
+  }
+
+  .under-shadow {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 18;
+    opacity: 0;
+    transition: opacity 0.34s ease;
+  }
+
+  .under-shadow.shadow-right {
+    left: 50%;
+    background: linear-gradient(90deg, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0.12) 28%, transparent 70%);
+  }
+
+  .under-shadow.shadow-left {
+    left: 0;
+    background: linear-gradient(270deg, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0.12) 28%, transparent 70%);
+  }
+
+  .physical-book.single-mode .under-shadow.shadow-right {
+    left: 0;
+    width: 100%;
+  }
+
+  /* ===== SCALED PRINT PAGE CANVAS (EXACT 528 x 816 PROPORTIONS) ===== */
+  .page-scaler {
+    width: 528px;
+    height: 816px;
+    transform: scale(var(--book-scale));
+    transform-origin: top left;
+    position: relative;
+  }
+
+  .book-page {
+    position: relative;
+    width: 528px;
+    height: 816px;
+    background: var(--paper);
+    color: var(--ink);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 66px 58px 56px;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  /* Realistic bound-page curvature lighting & center spine crease */
+  .book-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .side-right .book-page::before {
+    background:
+      linear-gradient(90deg,
+        rgba(0,0,0,0.22) 0%,
+        rgba(0,0,0,0.08) 3.5%,
+        rgba(255,255,255,0.16) 11%,
+        transparent 24%,
+        transparent 94%,
+        rgba(0,0,0,0.05) 100%);
+  }
+
+  .side-left .book-page::before {
+    background:
+      linear-gradient(270deg,
+        rgba(0,0,0,0.24) 0%,
+        rgba(0,0,0,0.09) 4%,
+        rgba(255,255,255,0.12) 13%,
+        transparent 26%,
+        transparent 94%,
+        rgba(0,0,0,0.05) 100%);
+  }
+
+  .book-page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 24% 18%, rgba(255,255,255,0.22), transparent 58%);
+    z-index: 1;
+  }
+
+  .book-page > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .page-header-meta {
+    position: absolute;
+    top: 26px;
+    left: 58px;
+    right: 58px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--display);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--ink-faint);
+    text-transform: lowercase;
+  }
+
+  .page-number {
+    position: absolute;
+    bottom: 28px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: var(--display);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint);
+  }
+
+  /* ===== HARDCOVER FRONT, BACK & ENDPAPERS ===== */
+  .book-page.cover-front,
+  .book-page.cover-back {
+    background: var(--cover-bg);
+    color: var(--cover-accent);
+    padding: 46px 46px 44px;
+    justify-content: space-between;
+    box-shadow: inset 0 0 0 1px rgba(217, 203, 179, 0.12);
+  }
+
+  .side-right .book-page.cover-front::before {
+    background:
+      linear-gradient(90deg,
+        rgba(0,0,0,0.55) 0%,
+        rgba(255,255,255,0.06) 2.5%,
+        rgba(0,0,0,0.45) 4.2%,
+        rgba(255,255,255,0.04) 5.2%,
+        transparent 12%,
+        transparent 95%,
+        rgba(0,0,0,0.25) 100%);
+  }
+
+  .side-left .book-page.cover-back::before {
+    background:
+      linear-gradient(270deg,
+        rgba(0,0,0,0.55) 0%,
+        rgba(255,255,255,0.06) 2.5%,
+        rgba(0,0,0,0.45) 4.2%,
+        rgba(255,255,255,0.04) 5.2%,
+        transparent 12%,
+        transparent 95%,
+        rgba(0,0,0,0.25) 100%);
+  }
+
+  .book-page.cover-front::after,
+  .book-page.cover-back::after {
+    background:
+      radial-gradient(circle at 50% 35%, rgba(217, 203, 179, 0.065), transparent 65%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+  }
+
+  .book-page.endpaper-dark {
+    background: #171513;
+    color: #968b7a;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .book-page.endpaper-dark::after {
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 4px);
+  }
+
+  .cover-frame {
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(217, 203, 179, 0.22);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .cover-frame::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(217, 203, 179, 0.09);
+  }
+
+  .cover-top-stamp {
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--cover-muted);
+    padding-top: 8px;
+  }
+
+  .cover-top-stamp .red-pill {
+    display: inline-block;
+    border: 1px solid rgba(168, 72, 62, 0.65);
+    color: #cf8c83;
+    padding: 4px 12px;
+    margin-top: 10px;
+    letter-spacing: 0.22em;
+    font-size: 8.5px;
+  }
+
+  .cover-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cover-art-wrap {
+    width: 174px;
+    height: 174px;
+    margin-bottom: 4px;
+  }
+
+  .cover-title {
+    font-family: var(--display);
+    font-size: 62px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    margin: 0;
+    color: #f4ece0;
+    text-transform: lowercase;
+  }
+
+  .cover-rule {
+    width: 56px;
+    height: 1px;
+    background: rgba(217, 203, 179, 0.45);
+    margin: 4px auto;
+  }
+
+  .cover-subtitle {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: #bfb3a0;
+    margin: 0;
+  }
+
+  .cover-bottom {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 6px;
+  }
+
+  .cover-author {
+    font-family: var(--display);
+    font-size: 23px;
+    font-weight: 400;
+    letter-spacing: 0.24em;
+    text-transform: lowercase;
+    color: #f2e8d9;
+  }
+
+  .cover-author small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: 0.26em;
+    color: var(--cover-muted);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+
+  .cover-archive-foot {
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: 0.18em;
+    color: var(--cover-muted);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .cover-open-cue {
+    position: absolute;
+    bottom: 14px;
+    right: 22px;
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(217, 203, 179, 0.45);
+    animation: softPulse 2.8s ease-in-out infinite;
+  }
+
+  @keyframes softPulse {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 0.85; }
+  }
+
+  .back-quote {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.72;
+    color: #f0e7d8;
+    text-align: left;
+    max-width: 344px;
+    margin: 22px auto 0;
+    padding-left: 18px;
+    border-left: 1px solid rgba(217, 203, 179, 0.35);
+  }
+
+  .back-quote-sig {
+    display: block;
+    margin-top: 12px;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--cover-muted);
+  }
+
+  .back-blurb {
+    font-family: var(--serif);
+    font-size: 14.5px;
+    line-height: 1.74;
+    color: #c5baa8;
+    max-width: 360px;
+    margin: 20px auto 0;
+    text-align: left;
+  }
+
+  .back-footer-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    width: 100%;
+    padding: 0 8px 4px;
+  }
+
+  .archive-stamp-box {
+    border: 1px solid rgba(217, 203, 179, 0.32);
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 8px;
+    line-height: 1.65;
+    letter-spacing: 0.12em;
+    color: #b7ab98;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  .archive-stamp-box strong {
+    color: #f0e6d6;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .archive-seal-circle {
+    width: 82px;
+    height: 82px;
+    border: 1px solid rgba(196, 122, 114, 0.6);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 7px;
+    letter-spacing: 0.12em;
+    line-height: 1.45;
+    color: #cfa09a;
+    text-transform: uppercase;
+    transform: rotate(-8deg);
+    flex-shrink: 0;
+  }
+
+  /* ===== INSIDE MATTER & POEM TYPOGRAPHY ===== */
+  .slip-box {
+    margin: auto;
+    width: 100%;
+    border: 1px solid var(--ink);
+    padding: 32px 28px;
+    text-align: left;
+  }
+
+  .slip-kicker {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--seal-red);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--ink-faint);
+    padding-bottom: 10px;
+  }
+
+  .slip-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 10px;
+    margin-top: 10px;
+  }
+
+  .slip-table td {
+    padding: 8px 4px;
+    border-bottom: 1px dashed rgba(120, 110, 95, 0.35);
+    vertical-align: top;
+  }
+
+  .slip-table td:first-child {
+    width: 42%;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .slip-note {
+    margin-top: 20px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .center-stack {
+    margin: auto 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .half-title {
+    font-family: var(--display);
+    font-size: 36px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin: 0;
+  }
+
+  .full-title-page {
+    justify-content: space-between;
+    text-align: center;
+    padding-top: 90px;
+    padding-bottom: 72px;
+  }
+
+  .full-title-page h1 {
+    font-family: var(--display);
+    font-size: 54px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    margin: 0 0 14px;
+  }
+
+  .full-title-page .sub {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .full-title-page .byline {
+    font-family: var(--display);
+    font-size: 22px;
+    letter-spacing: 0.2em;
+    margin-top: 24px;
+  }
+
+  .full-title-page .imprint {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    line-height: 1.9;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .copyright-block {
+    margin-top: auto;
+    font-size: 12.5px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+  }
+
+  .copyright-block p {
+    margin: 0 0 11px;
+  }
+
+  .copyright-stamp {
+    display: inline-block;
+    border: 1px solid var(--seal-red);
+    color: var(--seal-red);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    padding: 5px 10px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+
+  .dedication-text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.85;
+    max-width: 320px;
+    color: var(--ink);
+  }
+
+  .prose-matter {
+    margin: auto 0;
+    font-size: 15.5px;
+    line-height: 1.82;
+    color: var(--ink);
+  }
+
+  .prose-matter h2 {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    margin: 0 0 22px;
+    text-transform: lowercase;
+  }
+
+  .prose-matter p {
+    margin: 0 0 14px;
+  }
+
+  .toc-title {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin: 6px 0 20px;
+    text-transform: lowercase;
+    border-bottom: 1px solid rgba(120, 110, 95, 0.28);
+    padding-bottom: 10px;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 14.5px;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 5.5px 0;
+    cursor: pointer;
+    transition: opacity 0.15s, color 0.15s;
+  }
+
+  .toc-item:hover {
+    color: var(--seal-red);
+  }
+
+  .toc-item.toc-part {
+    margin-top: 12px;
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(120, 110, 95, 0.18);
+    padding-bottom: 4px;
+  }
+
+  .toc-item.toc-sub {
+    padding-left: 16px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+
+  .toc-dots {
+    flex: 1;
+    border-bottom: 1px dotted rgba(120, 110, 95, 0.4);
+    margin: 0 10px;
+  }
+
+  .toc-pg {
+    font-family: var(--display);
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .part-opener {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .part-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 12px;
+  }
+
+  .part-heading {
+    font-family: var(--display);
+    font-size: 46px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    margin: 0 0 16px;
+    text-transform: lowercase;
+  }
+
+  .part-sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 280px;
+    line-height: 1.65;
+  }
+
+  .part-art {
+    width: 148px;
+    height: 148px;
+    margin-bottom: 18px;
+  }
+
+  /* ===== FINE-PRESS POEM LAYOUT (IRISH ARCHIVE IDENTITY) ===== */
+  .poem-canvas {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 16px 12px 26px;
+    position: relative;
+  }
+
+  .poem-canvas.is-fragment {
+    justify-content: center;
+    padding-left: 24px;
+  }
+
+  .poem-header {
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 3;
+  }
+
+  .poem-entry-tag {
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--seal-red);
+    margin-bottom: 6px;
+  }
+
+  .poem-title-top {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 21px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .poem-title-rule {
+    width: 26px;
+    height: 1px;
+    background: var(--ink-faint);
+    opacity: 0.55;
+    margin-top: 8px;
+  }
+
+  .poem-text {
+    font-family: var(--serif);
+    font-size: 17.5px;
+    line-height: 1.7;
+    color: var(--ink);
+    white-space: pre-line;
+    margin: 0;
+    max-width: 100%;
+    position: relative;
+    z-index: 3;
+  }
+
+  .poem-text.style-prose {
+    font-size: 16px;
+    line-height: 1.78;
+    text-align: left;
+    max-width: 392px;
+  }
+
+  .poem-text.style-fieldnote {
+    font-size: 15.6px;
+    line-height: 1.8;
+    text-align: left;
+    max-width: 386px;
+    padding-left: 16px;
+    border-left: 1px solid rgba(120, 110, 95, 0.45);
+  }
+
+  .poem-text.style-short {
+    font-size: 19.5px;
+    line-height: 1.68;
+  }
+
+  .poem-text.style-narrative {
+    font-size: 15.4px;
+    line-height: 1.62;
+  }
+
+  .poem-text.style-long {
+    font-size: 15.8px;
+    line-height: 1.64;
+  }
+
+  .poem-sig {
+    margin-top: 24px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink-soft);
+    letter-spacing: 0.03em;
+    position: relative;
+    z-index: 3;
+  }
+
+  .poem-illustration {
+    position: absolute;
+    right: 42px;
+    bottom: 58px;
+    width: 146px;
+    height: 146px;
+    opacity: 0.86;
+    pointer-events: none;
+    z-index: 2;
+    color: var(--ink);
+  }
+
+  .poem-illustration.pos-bottom-center {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin: 26px auto 0;
+    width: 122px;
+    height: 122px;
+  }
+
+  .index-list {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0;
+    font-size: 10px;
+    line-height: 13px;
+  }
+
+  .index-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px dotted rgba(120, 110, 95, 0.25);
+    padding: 0;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+
+  .index-list li:hover {
+    color: var(--seal-red);
+  }
+
+  .index-line-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .index-line-pg {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--ink-soft);
+    flex-shrink: 0;
+  }
+
+  /* ===== DISCREET FLOATING BOTTOM READING DOCK ===== */
+  .reading-dock {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: rgba(16, 14, 12, 0.78);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(217, 203, 179, 0.18);
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    color: #efe5d5;
+    max-width: calc(100vw - 24px);
+  }
+
+  .dock-btn {
+    background: transparent;
+    border: 1px solid rgba(217, 203, 179, 0.22);
+    color: #efe5d5;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .dock-btn:hover:not(:disabled) {
+    background: rgba(217, 203, 179, 0.18);
+    border-color: rgba(217, 203, 179, 0.5);
+  }
+
+  .dock-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .dock-status {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #d9cbb3;
+    min-width: 118px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .dock-scrubber {
+    width: 140px;
+    accent-color: #d9cbb3;
+    cursor: pointer;
+    height: 4px;
+  }
+
+  /* ===== SLIDE-OUT ARCHIVE DRAWER ===== */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(3px);
+    z-index: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+  }
+
+  .drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .archive-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(340px, 88vw);
+    background: #141210;
+    border-left: 1px solid rgba(217, 203, 179, 0.18);
+    color: #efe5d5;
+    z-index: 900;
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: -20px 0 50px rgba(0, 0, 0, 0.7);
+  }
+
+  .archive-drawer.open {
+    transform: translateX(0);
+  }
+
+  .drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(217, 203, 179, 0.16);
+    padding-bottom: 14px;
+  }
+
+  .drawer-head h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: #f4ece0;
+  }
+
+  .drawer-section-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #8a8072;
+    margin-bottom: 10px;
+  }
+
+  .drawer-nav-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .drawer-nav-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(217, 203, 179, 0.14);
+    color: #e6dac7;
+    padding: 9px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--serif);
+    font-size: 15px;
+    transition: all 0.18s;
+    text-align: left;
+  }
+
+  .drawer-nav-btn:hover {
+    background: rgba(217, 203, 179, 0.12);
+    border-color: rgba(217, 203, 179, 0.36);
+  }
+
+  .drawer-nav-btn span:last-child {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: #9e9383;
+  }
+
+  .drawer-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .drawer-chip {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(217, 203, 179, 0.18);
+    color: #d9cbb3;
+    padding: 8px 6px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .drawer-chip.active,
+  .drawer-chip:hover {
+    background: #d9cbb3;
+    color: #121110;
+    border-color: #d9cbb3;
+  }
+
+  .drawer-jump-form {
+    display: flex;
+    gap: 8px;
+  }
+
+  .drawer-input {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(217, 203, 179, 0.22);
+    border-radius: 6px;
+    color: #f4ece0;
+    padding: 8px 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    outline: none;
+  }
+
+  .drawer-input:focus {
+    border-color: #d9cbb3;
+  }
+
+  .drawer-print-btn {
+    width: 100%;
+    padding: 12px;
+    background: #6e2620;
+    border: 1px solid rgba(217, 203, 179, 0.28);
+    color: #f7efe2;
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .drawer-print-btn:hover {
+    background: #873028;
+  }
+
+  /* Subtle floating toast notice */
+  .toast-notice {
+    position: fixed;
+    bottom: 72px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(18, 16, 14, 0.9);
+    border: 1px solid rgba(217, 203, 179, 0.26);
+    color: #e6dac7;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 700;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+
+  .toast-notice.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ===== PRINT-READY 150-PAGE PDF EXPORT CONTAINER ===== */
+  #print-book {
+    display: none;
+  }
+
+  @media (max-width: 680px) {
+    .corner-title {
+      display: none;
+    }
+    .dock-scrubber {
+      width: 90px;
+    }
+    .dock-status {
+      min-width: 96px;
+      font-size: 9.5px;
+    }
+  }
+
+  @media print {
+    @page {
+      size: 5.5in 8.5in;
+      margin: 0;
+    }
+    html, body {
+      overflow: visible !important;
+      height: auto !important;
+      background: #ffffff !important;
+    }
+    .desk-environment,
+    .corner-title,
+    .corner-actions,
+    .reading-dock,
+    .drawer-backdrop,
+    .archive-drawer,
+    .toast-notice {
+      display: none !important;
+    }
+    #print-book {
+      display: block !important;
+    }
+    #print-book .book-page {
+      page-break-after: always;
+      break-after: page;
+      box-shadow: none !important;
+    }
+    #print-book .book-page::before {
+      display: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Discreet Desk Title -->
+  <div class="corner-title">ash &amp; iron <span>ms-ir-2026-001</span></div>
+
+  <!-- Top-Right Minimal Controls -->
+  <div class="corner-actions">
+    <button id="btn-sound" class="desk-pill-btn icon-only" title="Toggle paper-turn sound" aria-label="Toggle paper-turn sound">🔊</button>
+    <button id="btn-layout" class="desk-pill-btn" title="Switch 2-Page Spread / Single Page">Spread</button>
+    <button id="btn-drawer" class="desk-pill-btn" title="Open Archive Index &amp; Desk Settings">Index ☰</button>
+  </div>
+
+  <!-- Main Physical Reading Desk -->
+  <main class="desk-environment" id="desk-stage">
+    <div class="book-viewport" id="book-viewport">
+      <div class="physical-book state-closed-front" id="physical-book">
+        <div class="book-desk-shadow"></div>
+        <div class="hardcover-board"></div>
+        <div class="paper-stack-left"></div>
+        <div class="paper-stack-right"></div>
+        <div class="silk-ribbon"></div>
+
+        <!-- Static Left Page Slot -->
+        <div class="book-slot slot-left side-left is-empty" id="slot-left" title="Turn to previous page">
+          <div class="page-scaler" id="left-scaler"></div>
+          <div class="corner-hint"></div>
+        </div>
+
+        <!-- Static Right Page Slot -->
+        <div class="book-slot slot-right side-right" id="slot-right" title="Turn to next page">
+          <div class="page-scaler" id="right-scaler"></div>
+          <div class="corner-hint"></div>
+        </div>
+
+        <!-- Dynamic Cast Shadow During Page Turn -->
+        <div class="under-shadow shadow-left" id="shadow-left"></div>
+        <div class="under-shadow shadow-right" id="shadow-right"></div>
+
+        <!-- 3D Flipping Leaf Layer -->
+        <div class="flip-layer" id="flip-layer"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Discreet Floating Reading Dock -->
+  <nav class="reading-dock" aria-label="Book navigation">
+    <button class="dock-btn" id="btn-prev" title="Previous page (Left Arrow)" aria-label="Previous page">‹</button>
+    <div class="dock-status" id="dock-status">Front Cover</div>
+    <input type="range" class="dock-scrubber" id="dock-scrubber" min="0" max="77" value="0" aria-label="Jump to page" />
+    <button class="dock-btn" id="btn-next" title="Next page (Right Arrow)" aria-label="Next page">›</button>
+  </nav>
+
+  <!-- Floating Notice Toast -->
+  <div class="toast-notice" id="toast-notice"></div>
+
+  <!-- Slide-Out Archive Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="archive-drawer" id="archive-drawer" aria-label="Archive Index and Settings">
+    <div class="drawer-head">
+      <h3>ash &amp; iron</h3>
+      <button class="desk-pill-btn icon-only" id="btn-close-drawer" aria-label="Close drawer">✕</button>
+    </div>
+
+    <div>
+      <div class="drawer-section-label">Jump to Section</div>
+      <div class="drawer-nav-grid">
+        <button class="drawer-nav-btn" data-face="0"><span>Front Cover</span><span>cover</span></button>
+        <button class="drawer-nav-btn" data-jump-page="1"><span>Archival Registry Slip</span><span>p. 1</span></button>
+        <button class="drawer-nav-btn" data-jump-page="8"><span>Table of Contents</span><span>pp. 8–9</span></button>
+        <button class="drawer-nav-btn" data-jump-page="10"><span>Prologue</span><span>p. 10</span></button>
+        <button class="drawer-nav-btn" data-jump-page="11"><span>Part I — the match</span><span>pp. 11–44</span></button>
+        <button class="drawer-nav-btn" data-jump-page="45"><span>Part II — the rust</span><span>pp. 45–78</span></button>
+        <button class="drawer-nav-btn" data-jump-page="79"><span>Part III — the quiet</span><span>pp. 79–112</span></button>
+        <button class="drawer-nav-btn" data-jump-page="113"><span>Part IV — the forge</span><span>pp. 113–142</span></button>
+        <button class="drawer-nav-btn" data-jump-page="145"><span>Index of First Lines</span><span>pp. 145–147</span></button>
+        <button class="drawer-nav-btn" data-jump-page="150"><span>Signature &amp; Seal</span><span>p. 150</span></button>
+        <button class="drawer-nav-btn" data-face="153"><span>Back Cover</span><span>back</span></button>
+      </div>
+    </div>
+
+    <div>
+      <div class="drawer-section-label">Go to Page (1–150)</div>
+      <form class="drawer-jump-form" id="jump-form">
+        <input type="number" id="jump-input" class="drawer-input" min="1" max="150" placeholder="Enter page 1–150" />
+        <button type="submit" class="desk-pill-btn">Open</button>
+      </form>
+    </div>
+
+    <div>
+      <div class="drawer-section-label">Paper &amp; Desk Lighting</div>
+      <div class="drawer-row">
+        <button class="drawer-chip active" data-theme="cream">Cream</button>
+        <button class="drawer-chip" data-theme="white">Ivory</button>
+        <button class="drawer-chip" data-theme="night">Night</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="drawer-section-label">Export Manuscript</div>
+      <button class="drawer-print-btn" id="btn-print-pdf">Print / Save 150-Page PDF</button>
+    </div>
+  </aside>
+
+  <!-- Hidden Print-Only Full Manuscript Container -->
+  <div id="print-book"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ==========================================================================
+     MINIMALIST INK-LINE ARCHIVAL SVG ILLUSTRATIONS (ORIGINAL VECTOR ART)
+     ========================================================================== */
+  const ART = {
+    coverEmblem: `
+      <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;">
+        <circle cx="100" cy="100" r="82" stroke-opacity="0.22" stroke-dasharray="2 5"/>
+        <path d="M100 32 C104 54 118 66 114 84 C111 97 96 100 100 116" stroke-opacity="0.9"/>
+        <path d="M100 44 C94 60 85 72 89 87 C92 98 103 102 100 116" stroke-opacity="0.7"/>
+        <line x1="100" y1="116" x2="100" y2="168" stroke-width="1.5"/>
+        <path d="M62 146 C76 138 89 138 100 144 C111 138 124 138 138 146" stroke-opacity="0.65"/>
+        <path d="M72 158 C84 152 93 152 100 156 C107 152 116 152 128 158" stroke-opacity="0.4"/>
+        <circle cx="100" cy="116" r="3" fill="currentColor"/>
+      </svg>`,
+    frontispiece: `
+      <svg viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;">
+        <line x1="30" y1="138" x2="150" y2="138" stroke-opacity="0.45"/>
+        <path d="M62 138 L62 66 Q90 42 118 66 L118 138"/>
+        <line x1="90" y1="54" x2="90" y2="138" stroke-opacity="0.5"/>
+        <line x1="62" y1="98" x2="118" y2="98" stroke-opacity="0.5"/>
+        <path d="M90 22 L90 36 M74 28 L80 39 M106 28 L100 39" stroke-opacity="0.4"/>
+      </svg>`,
+    match: `
+      <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;">
+        <line x1="80" y1="84" x2="80" y2="146" stroke-width="1.6"/>
+        <ellipse cx="80" cy="78" rx="5.5" ry="7.5"/>
+        <path d="M80 26 C92 44 96 60 80 71 C64 60 68 44 80 26 Z"/>
+        <path d="M80 42 C85 52 86 60 80 67 C74 60 75 52 80 42 Z" stroke-opacity="0.55"/>
+        <path d="M56 54 Q62 48 66 54 M94 50 Q100 44 104 50" stroke-opacity="0.35"/>
+      </svg>`,
+    openWindow: `
+      <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;">
+        <rect x="42" y="28" width="76" height="104"/>
+        <line x1="42" y1="80" x2="118" y2="80"/>
+        <line x1="80" y1="28" x2="80" y2="132" stroke-opacity="0.45"/>
+        <path d="M118 36 C130 56 124 88 136 112" stroke-opacity="0.55"/>
+        <path d="M34 132 L126 132" stroke-width="1.5"/>
+      </svg>`,
+    twoHands: `
+      <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;">
+        <path d="M22 104 C44 96 58 84 74 86 C82 87 86 92 78 96 L58 102"/>
+        <path d="M138 72 C116 80 102 90 86 88 C78 87 74 82 82 78 L104 72"/>
+        <path d="M74 86 C80 78 90 78 94 84" stroke-opacity="0.5"/>
+        <circle cx="80" cy="86" r="24" stroke-opacity="0.16" stroke-dasharray="2 4"/>
+      </svg>`,
+    flameHeart: `
+      <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;">
+        <path d="M80 132 C46 106 38 78 52 62 C62 50 74 58 80 70 C86 58 98 50 108 62 C122 78 114 106 80 132 Z"/>
+        <path d="M80 56 C76 42 84 32 80 22 M62 50 C58 38 64 32 62 26 M98 50 C102 38 96 32 98 26" stroke-opacity="0.65"/>
+      </svg>`,
+    ironKey: `
+      <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;">
+        <circle cx="52" cy="80" r="18"/>
+        <circle cx="52" cy="80" r="8" stroke-opacity="0.55"/>
+        <line x1="70" y1="80" x2="134" y2="80" stroke-width="1.5"/>
+        <line x1="114" y1="80" x2="114" y2="96"/>
+        <line x1="126" y1="80" x2="126" y2="92"/>
+      </svg>`,
+    burningSilhouette: `
+      <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;">
+        <path d="M36 132 L124 132" stroke-opacity="0.4"/>
+        <path d="M60 132 C64 102 70 86 80 86 C90 86 96 102 100 132"/>
+        <circle cx="80" cy="68" r="10"/>
+        <path d="M46 120 C52 96 66 72 80 42 C94 72 108 96 114 120" stroke-opacity="0.35"/>
+      </svg>`,
+    crackedCup: `
+      <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;">
+        <path d="M46 64 L52 122 C54 130 102 130 104 122 L110 64 Z"/>
+        <path d="M108 76 C126 76 126 104 106 104"/>
+        <path d="M78 66 L74 82 L82 94 L77 108" stroke-opacity="0.75"/>
+        <path d="M68 50 Q72 40 68 32 M86 48 Q90 38 86 30" stroke-opacity="0.4"/>
+      </svg>`,
+    rustChain: `
+      <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;">
+        <rect x="28" y="68" width="44" height="24" rx="12"/>
+        <rect x="88" y="68" width="44" height="24" rx="12"/>
+        <path d="M64 80 L74 80 M86 80 L96 80" stroke-width="1.5"/>
+        <path d="M78 66 L82 74 M78 94 L82 86" stroke-opacity="0.6"/>
+      </svg>`,
+    thornBranch: `
+      <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;">
+        <path d="M26 122 C56 106 94 74 134 38"/>
+        <path d="M54 106 L46 92 M78 88 L90 94 M102 68 L94 54 M118 52 L130 56"/>
+        <path d="M68 96 C64 82 74 72 82 78 C78 88 74 92 68 96 Z" stroke-opacity="0.55"/>
+      </svg>`,
+    emptyChair: `
+      <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;">
+        <line x1="56" y1="36" x2="56" y2="132"/>
+        <line x1="56" y1="90" x2="108" y2="90"/>
+        <line x1="108" y1="90" x2="108" y2="132"/>
+        <line x1="56" y1="48" x2="96" y2="48" stroke-opacity="0.6"/>
+        <line x1="56" y1="68" x2="96" y2="68" stroke-opacity="0.6"/>
+        <line x1="96" y1="36" x2="96" y2="90" stroke-opacity="0.45"/>
+        <line x1="36" y1="132" x2="128" y2="132" stroke-opacity="0.35"/>
+      </svg>`,
+    stillWater: `
+      <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;">
+        <circle cx="80" cy="60" r="18" stroke-opacity="0.8"/>
+        <line x1="24" y1="92" x2="136" y2="92"/>
+        <line x1="42" y1="104" x2="118" y2="104" stroke-opacity="0.65"/>
+        <line x1="56" y1="116" x2="104" y2="116" stroke-opacity="0.45"/>
+        <line x1="68" y1="128" x2="92" y2="128" stroke-opacity="0.3"/>
+      </svg>`,
+    risingBird: `
+      <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;">
+        <path d="M34 94 C54 68 72 74 82 88 C92 68 110 54 132 62"/>
+        <path d="M52 114 C64 102 74 106 80 112 C86 102 98 96 110 100" stroke-opacity="0.5"/>
+        <line x1="28" y1="132" x2="132" y2="132" stroke-opacity="0.25"/>
+      </svg>`,
+    horizonMan: `
+      <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;">
+        <line x1="20" y1="118" x2="140" y2="118"/>
+        <circle cx="80" cy="62" r="8"/>
+        <path d="M72 74 L88 74 L92 104 L86 104 L86 118 M74 118 L74 104 L68 104 Z"/>
+        <path d="M36 96 Q80 68 124 96" stroke-opacity="0.28" stroke-dasharray="3 4"/>
+      </svg>`,
+    forgeAnvil: `
+      <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;">
+        <path d="M28 78 L126 78 L112 96 L98 96 L104 122 L52 122 L58 96 L46 96 Z"/>
+        <line x1="40" y1="122" x2="116" y2="122" stroke-width="1.5"/>
+        <path d="M72 52 L76 64 M88 46 L86 62 M102 56 L94 66" stroke-opacity="0.55"/>
+      </svg>`,
+    irishSignature: `
+      <svg viewBox="0 0 240 72" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:180px;height:54px;">
+        <path d="M28 48 C34 32 40 22 42 18 C40 34 38 46 44 48 C52 50 58 32 66 32 C72 32 66 48 74 48 C82 48 88 30 92 26 C90 38 92 48 98 48 C106 48 114 34 122 36 C128 38 118 50 128 50 C138 50 150 24 156 14 C150 32 146 50 150 50 C156 50 164 36 172 38 C178 40 176 50 186 48 C196 46 206 42 218 40"/>
+        <circle cx="44" cy="11" r="1.4" fill="currentColor"/>
+        <circle cx="94" cy="18" r="1.4" fill="currentColor"/>
+      </svg>`
+  };
+
+  /* ==========================================================================
+     125 ORIGINAL POEMS BY IRISH (UPGRADED LITERARY ARCHIVE EDITION)
+     ========================================================================== */
+  const PROLOGUE_POEM = {
+    entryTag: "ARCHIVE OPENING • NOTE 001",
+    title: "for the one holding this",
+    text: `I did not assemble these pages
+to be forgiven,
+or to be admired from across a room.
+
+I kept them because a man
+can only swallow so much weather
+before the rafters start to sag.
+
+Turn the leaves slowly.
+Nothing in here was written for applause—
+only to remember what the floorboards felt like
+before morning finally arrived.`,
+    signed: true,
+    art: "frontispiece",
+    artPos: "pos-bottom-center"
+  };
+
+  /* PART I — THE MATCH (32 poems, Pages 13–44) */
+  const PART_I_POEMS = [
+    {
+      title: "november, third floor",
+      text: `You were still kneeling beside an unpacked box
+with newspaper ink smudged across your thumb
+when you laughed at the crooked kitchen shelf.
+
+I stood in the doorway holding a wrench I no longer needed
+and felt five years of careful bachelor habits
+fold quietly into the corner
+like a coat someone finally hung up.`,
+      style: "narrative"
+    },
+    {
+      title: "first week",
+      text: `You walked in like an open casement
+in a house whose locks had stiffened for years.
+
+I did not check the barometer.
+I simply loosened my collar
+and let the whole Atlantic draft
+rearrange the books on the sill.`,
+      art: "openWindow"
+    },
+    {
+      text: `There is a rare kind of presence
+that looks at a quiet man
+and hears the engine idling underneath his ribs.
+
+You never once asked me to explain myself.
+You just laid your cold palm flat against my sternum
+and smiled at the speed of it.`
+    },
+    {
+      text: `I have known peace,
+and I have known you—
+
+and God forgive me,
+peace never made my knuckles shake
+just turning a brass key in the hallway.`,
+      style: "short"
+    },
+    {
+      entryTag: "ARCHIVE ENTRY 005 • 12:40 A.M.",
+      title: "blue gas, midnight",
+      text: `We boiled water we never drank
+just to have a reason to lean against the counter
+while the radiator knocked in the dark.
+
+Outside, headlights dragged silver streaks across wet asphalt.
+Your elbow brushed my forearm—
+small as a struck flint,
+loud enough that neither of us spoke
+until the kettle clicked itself off
+and the kitchen went cold again.`,
+      style: "narrative",
+      art: "match"
+    },
+    {
+      text: `The first time you fell asleep
+with your forehead resting in the hollow of my collarbone,
+I stayed awake for four hours
+holding my breath like a watchmaker,
+afraid that even the ordinary shift of my lungs
+might wake you
+and return you to the city outside.`
+    },
+    {
+      text: `Men rarely admit how quickly
+a single voice can rewire a room.
+
+One unguarded laugh from you in the corridor,
+and suddenly the life I had kept neatly pressed
+looked like a jacket I outgrew
+three winters ago.`
+    },
+    {
+      title: "evidence",
+      text: `You left a thin silver band beside my sink
+and blamed the early train.
+
+I left it untouched on the porcelain for nine days
+just to watch the morning light
+catch something that belonged to you.`
+    },
+    {
+      text: `We were never careful.
+Careful is a language spoken by people
+who keep one hand on their luggage.`,
+      style: "short"
+    },
+    {
+      entryTag: "FIELD NOTE • OCTOBER",
+      title: "blueprints",
+      text: `I learned the geography of your bad days before I learned your middle name. The way your jaw sets at long red lights. The way you stir your tea twice as fast whenever you are convincing yourself of something untrue. I believed that if I memorized every hairline crack in your weather, I could brace the roof with my bare hands. A young man always mistakes love for carpentry.`,
+      style: "fieldnote",
+      art: "twoHands"
+    },
+    {
+      text: `At two in the morning in the back of a hired cab,
+your knee brushed mine on a sharp turn
+and neither of us shifted away.
+
+That was the most honest conversation
+I had all autumn.`
+    },
+    {
+      text: `You asked why I always took the long river road
+whenever I drove you home.
+
+How do you tell someone
+that ten extra minutes at yellow traffic lights
+feels like borrowing time back from the clock?`
+    },
+    {
+      text: `I used to measure a week in deadlines and train stubs.
+Then I began measuring it
+by the scent of rainwater trapped in your wool coat
+draped across the back of my desk chair.`
+    },
+    {
+      text: `Do not call it recklessness
+when a guarded man finally finds a table
+where he does not have to pull his shoulders inward
+just to fit.`,
+      style: "short"
+    },
+    {
+      title: "recognition",
+      text: `You kissed like someone trying
+to settle an old debt with every winter
+that ever left you shivering on a platform.
+
+And I stayed right there in the wind,
+because I knew the exact timetable
+of that station by heart.`,
+      art: "flameHeart"
+    },
+    {
+      text: `Two toothbrushes leaning in a chipped tumbler.
+Two sets of keys in the cedar bowl.
+My grey flannel swallowed past your wrists.
+
+Strange how effortlessly a narrow apartment
+starts pretending it has a porch and a future.`
+    },
+    {
+      text: `You warned me you had been too heavy
+for the men who came before me.
+
+I laughed and rolled my sleeves to the elbow—
+arrogant as a boy standing on a pier,
+explaining tides to the sea.`
+    },
+    {
+      title: "october, parked",
+      text: `There are evenings I can still summon
+simply by shutting off the ignition in the rain:
+
+your bare heels propped against the glovebox,
+the radio turned low enough to blur with the wipers,
+streetlamps smearing gold down the windshield,
+and the quiet delusion
+that nothing this warm ever sends an invoice.`
+    },
+    {
+      text: `A man falls in love in two distinct places—
+first in his pride,
+and later on a Tuesday night
+when he realizes he would trade all of it
+just to watch someone eat cold noodles over the sink.`
+    },
+    {
+      text: `You were never polite with your hunger,
+and I never asked you to be.
+
+Polite was a dialect
+neither of our fathers ever spoke.`,
+      style: "short"
+    },
+    {
+      entryTag: "ARCHIVE ENTRY 021 • DESK DRAWER",
+      title: "shoebox inventory",
+      text: `Two cinema stubs faded to pale grey ghosts. One paper coaster where you sketched the bend of the river near your grandfather's orchard. A parking ticket from the night we stayed until the diner flipped its chairs onto the tables. I kept every ridiculous scrap because some quieter part of me already understood we were spending a five-year ration of oxygen in a single autumn, and I wanted witnesses.`,
+      style: "fieldnote"
+    },
+    {
+      text: `When you hooked your fingers through mine in a loud room,
+my whole spine straightened without asking.
+
+No promotion,
+no raised glass,
+no stranger's praise
+ever altered my posture like that.`
+    },
+    {
+      text: `We spoke in clipped half-sentences
+because the rest of the grammar
+was already settled between our hands.`,
+      style: "short"
+    },
+    {
+      title: "five minutes",
+      text: `You said,
+give me five more minutes.
+
+So I missed the 7:40 express,
+missed the morning call,
+missed every yellow signal along the track—
+and stood on the platform grinning
+like a man who had robbed a bank.`,
+      art: "ironKey"
+    },
+    {
+      text: `I remember the exact rain-soaked Tuesday
+I stopped checking where the exits were.
+
+That was the afternoon
+curiosity quietly turned into devotion—
+and devotion turned careless.`
+    },
+    {
+      text: `Your laugh had rough timber in it.
+It never apologized for crossing a crowded room.
+
+It walked straight through the dry plaster
+of every cautious wall I had spent my twenties
+sanding smooth.`
+    },
+    {
+      text: `Some people meet to keep each other sheltered.
+We met to test what happens
+when two restless engines
+run uphill without touching the brake.`
+    },
+    {
+      title: "borrowed hours",
+      text: `You fastened my steel watch loose around your wrist
+and asked if it made you look punctual.
+
+I shook my head—
+it only meant my hours
+were keeping your pulse now.`
+    },
+    {
+      text: `I pressed the spare key into your palm
+before you ever thought to ask.
+
+A man only hands over his quiet
+to someone he trusts
+not to slam the latch.`
+    },
+    {
+      text: `If anyone asks whether I regret those early months,
+look at the way I still walk through cold weather.
+
+I am bruised, yes—
+but for the first time in my adult life,
+I know what it feels like to be thoroughly awake.`,
+      art: "burningSilhouette"
+    },
+    {
+      title: "october on the highway",
+      text: `We drove past the county line with both windows cracked,
+wind whipping receipts across the back seat,
+shouting lyrics we only half-knew over the gravel.
+
+Funny how every wreckage begins
+as the cleanest stretch of pavement
+you have ever seen.`,
+      style: "narrative"
+    },
+    {
+      text: `We leaned on the iron rail watching the city blink below—
+two chipped mugs of cheap red,
+your cheek warm against my collarbone—
+and I thought, if winter comes early this year,
+at least it caught me holding something real.
+
+I did not know yet
+that winter was already standing inside the doorway.`
+    }
+  ];
+
+  /* PART II — THE RUST (32 poems, Pages 47–78) */
+  const PART_II_POEMS = [
+    {
+      title: "habituation",
+      text: `I kept mistaking the sharp edge
+for an outstretched palm.
+
+Every time you retreated an inch,
+I leaned forward two—
+until I was standing in a kitchen
+where my own voice sounded like an apology.`
+    },
+    {
+      entryTag: "ARCHIVE ENTRY 034 • WINTER",
+      title: "slow frost",
+      text: `It never breaks in one cinematic crash. It breaks in the three seconds someone hesitates before speaking your name. In the phone placed face-down beside the salt shaker. In the slight stiffening of a shoulder when you lean in to kiss the back of a neck. A man can absorb a blow he sees coming. It is the quiet drop in temperature inside his own hallway that hollows him out standing up.`,
+      style: "fieldnote",
+      art: "crackedCup"
+    },
+    {
+      text: `You mistook my patience
+for a hallway rug you could cross in muddy boots.
+
+I mistook your restlessness
+for depth.
+
+Neither of us read the label
+until the bottle was nearly empty.`
+    },
+    {
+      title: "eggshells",
+      text: `I began rehearsing ordinary sentences
+in the bathroom mirror before dinner—
+
+just to make sure the wrong inflection
+would not turn soup into a courtroom.`,
+      style: "short"
+    },
+    {
+      text: `How strange it is
+to miss the raised voices
+once the polite silence moves in.
+
+At least when we were arguing,
+you were still looking straight at my face.`
+    },
+    {
+      entryTag: "FIELD NOTE • 01:40 A.M.",
+      title: "the wager",
+      text: `I watched the kettle boil nearly dry tonight while waiting for a message that never lit the screen, and the ugliest truth finally sat down beside me: I was not staying out of tenderness anymore. I was staying because leaving felt like losing a bet against myself. Calling adrenaline devotion. Calling an unkept promise mystery. Letting my own self-respect slip quietly out the stairwell while I stayed behind to rinse the glasses and pretend the table was still set for two.`,
+      style: "fieldnote",
+      art: "flameHeart"
+    },
+    {
+      text: `You only reached for my sleeve
+the moment you felt me loosening my grip.
+
+That is not affection.
+That is a watchman checking
+whether the gate is still latched.`
+    },
+    {
+      text: `A man will dismantle himself
+bolt by quiet bolt
+just to fit inside a doorframe
+that was never measured for him.`,
+      style: "short"
+    },
+    {
+      text: `We carried the same unfinished argument
+through four neighborhood restaurants
+until the waiters stopped refilling our water glasses
+and simply laid the check face-down.`
+    },
+    {
+      title: "blame",
+      text: `You told me I felt too heavily
+after spending half a year
+asking me to leave every window unlatched.
+
+Strange how thunder is thrilling from a balcony
+right up until rain
+warps the hardwood floor.`
+    },
+    {
+      text: `I watched myself turn into an auditor
+over someone who used to be my rest—
+
+counting minutes between replies,
+studying full stops like a coroner,
+and disliking the stranger staring back
+from the bathroom glass at 1:15 a.m.`
+    },
+    {
+      text: `You kept one suitcase half-zipped in the hall
+and one foot under my quilt,
+then looked wounded
+when I shivered in the draft.`
+    },
+    {
+      text: `Some people do not want a partner.
+They want a witness who never blinks
+and never asks where the evening went.
+
+The night I asked for simple honesty,
+you looked at me as if I had cracked
+the only clean mirror in the house.`
+    },
+    {
+      text: `There is no lonelier square foot on earth
+than sitting beside someone you love
+while they scroll past your evening
+behind blue glass.`,
+      style: "short"
+    },
+    {
+      title: "appetite",
+      text: `I swallowed my own objections so often
+that my throat forgot
+what an honest refusal sounded like.`,
+      style: "short"
+    },
+    {
+      text: `You said you needed air,
+so I backed all the way out of my own ribs
+and left the spare keys on the counter.
+
+Then you were angry
+that the corridor felt so empty.`,
+      art: "rustChain"
+    },
+    {
+      title: "the drive back",
+      text: `There is a quiet humiliation
+no one prepares a young man for:
+
+driving home across the bridge at midnight
+with white knuckles on a cold steering wheel,
+knowing you accepted half-measures
+and thanked someone for the meal.`
+    },
+    {
+      text: `You wore apologies like cedar oil—
+enough to perfume the room for an hour,
+never enough to mend the split timber.`,
+      style: "short"
+    },
+    {
+      text: `I kept defending you to my closest friends
+three months after I had run out of arguments
+to defend you to myself.`,
+      style: "short"
+    },
+    {
+      entryTag: "ARCHIVE ENTRY 052 • 03:05 A.M.",
+      title: "three inches",
+      text: `We lay beneath the same grey wool blanket separated by a border neither of us had the nerve to name. My knuckles rested three inches from your hip. Three inches might as well have been the Irish Sea. I lay awake counting the clicks of the iron radiator, wondering how two people who once spoke until dawn had become courteous tenants splitting rent on an old photograph.`,
+      style: "fieldnote"
+    },
+    {
+      text: `You loved the version of me
+who carried every bag up four flights without sighing.
+
+The evening I sat down and admitted I was tired,
+you looked at my fatigue
+as if I had broken a contract.`
+    },
+    {
+      title: "the shelf",
+      text: `Every time a promise slipped through the floorboards,
+I lowered the shelf another notch
+so nobody would have to stretch.
+
+By January,
+everything I valued was resting in the dust.`,
+      art: "thornBranch"
+    },
+    {
+      text: `It wears a person thin
+to keep asking for ordinary daylight
+from someone who prefers
+the curtains drawn at noon.`
+    },
+    {
+      text: `You rarely lied outright.
+You simply trimmed the edges off the truth
+until it sat neatly on the plate—
+
+and raised an eyebrow whenever I pointed
+at the crumbs left on the tablecloth.`
+    },
+    {
+      title: "endurance",
+      text: `I stayed because my father taught me
+that real men do not abandon a leaking roof in the rain.
+
+Nobody told me that bailing water out of a boat
+while the other passenger drills new holes
+is not loyalty—
+it is only drowning with good posture.`,
+      style: "narrative"
+    },
+    {
+      text: `You wanted the steadiness of my word
+without offering the steadiness of your presence.
+
+Even a stray hound learns by winter
+not to sleep against a bolted door.`,
+      style: "short"
+    },
+    {
+      title: "the fracture",
+      text: `I asked you to set down your coat,
+look straight across the table,
+and tell me we were still rowing toward the same shore.
+
+You checked the wall clock
+and smoothed a crease out of your cuff.
+
+Nothing shouted.
+A single brass wire simply went slack inside my chest.`
+    },
+    {
+      text: `When love is built on honest timber,
+you do not have to become a meteorologist
+of someone else's silence
+just to survive a Sunday.`
+    },
+    {
+      text: `I offered you an unhurried table
+and you complained
+that the chairs were too plain.`,
+      style: "short"
+    },
+    {
+      title: "insomnia",
+      text: `The heaviest part was never the sharp remark.
+It was listening to your breathing turn deep and even
+five minutes after you laid it on the pillow.`,
+      style: "short",
+      art: "openWindow"
+    },
+    {
+      text: `We kept replaying the first eight weeks
+like an old cassette stretched thin by too much rewinding,
+refusing to admit the voices on the tape
+had already drifted out of key.`
+    },
+    {
+      title: "ceasefire",
+      text: `On the last evening,
+neither of us bothered raising a voice.
+
+Two tired travelers folding a torn map back into the glovebox,
+finally agreeing there was no bridge left
+at the end of that road.`
+    }
+  ];
+
+  /* PART III — THE QUIET (32 poems, Pages 81–112) */
+  const PART_III_POEMS = [
+    {
+      entryTag: "ARCHIVE ENTRY 065 • 11:08 P.M.",
+      title: "read, 11:08 p.m.",
+      text: `The small screen brightened once on the pine nightstand,
+showed a single timestamp,
+and faded back to black.
+
+Outside, a delivery truck geared down on the avenue
+and dragged the shadow of the blinds across the ceiling.
+I did not type a second line.
+Even a locked shopfront tells you clearly enough
+that the business has closed.`,
+      style: "narrative"
+    },
+    {
+      text: `It was not the evening you packed that undid me.
+It was Tuesday at seven in the morning—
+pouring two mugs of black coffee from muscle memory
+and standing barefoot by the stove
+with a full porcelain cup cooling in my left hand.`,
+      art: "crackedCup"
+    },
+    {
+      title: "how men break",
+      text: `A man's grief is a remarkably well-behaved animal.
+
+It does not make scenes in restaurants.
+It irons its collar on time,
+answers emails cleanly,
+pays the electric bill before the fifth—
+and then sits in a parked car beneath a streetlight for forty minutes
+unable to turn the key back to off.`
+    },
+    {
+      text: `You packed your paperbacks,
+your heavy coat,
+the spare phone cord beside the lamp—
+
+and somehow left behind
+every single echo in the stairwell.`
+    },
+    {
+      text: `I folded the grey sweater you missed behind the door
+and placed it on the highest closet shelf.
+
+Not because I expected a knock,
+but because dropping it into a bin felt like conceding
+that an entire year could be carried downstairs
+in one plastic sack.`
+    },
+    {
+      text: `Nobody warns you how loud
+an old refrigerator hums at midnight
+once the voice you used to talk over
+is no longer in the kitchen.`,
+      style: "short",
+      art: "emptyChair"
+    },
+    {
+      text: `I wrote your name on the margin of a grocery slip
+and stared at it until the ink looked unfamiliar.
+
+Strange how a word that once ran my pulse
+shrinks back into five ordinary strokes of graphite.`
+    },
+    {
+      title: "bad advice",
+      text: `My friends told me to stay out past midnight,
+order something double,
+find a stranger to blur the outline of the year.
+
+They meant well,
+but they did not understand—
+I was not trying to forget your voice.
+I was trying to remember the sound of my own.`
+    },
+    {
+      text: `Three months after the door clicked shut,
+I still caught myself sliding the passenger seat back
+before noticing the empty seatbelt
+hanging flat against the pillar.`
+    },
+    {
+      entryTag: "FIELD NOTE • TUESDAY",
+      title: "aisle four",
+      text: `Grief has terrible manners. It never waits for rainstorms or dim rooms. It ambushes you in aisle four of a bright supermarket because you used to buy the dark roast with the cobalt label. It catches a grown man by the lapel under buzzing fluorescent tubes and keeps him staring at a row of coffee tins until his eyes sting.`,
+      style: "fieldnote"
+    },
+    {
+      title: "restraint",
+      text: `I typed three honest paragraphs,
+trimmed them down to two sentences,
+erased the rest,
+locked the phone,
+and laid it flat beside the salt.
+
+That single motion asked more of my shoulders
+than any weight I ever lifted.`
+    },
+    {
+      text: `Silence is not always an absence of feeling.
+Sometimes it is simply a man deciding not to bleed
+across a floor someone has already walked out of.`,
+      style: "short"
+    },
+    {
+      text: `Some evenings I did not miss you at all.
+I missed the earlier version of myself
+who still believed that loving someone without brakes
+guaranteed a safe arrival.`,
+      art: "stillWater"
+    },
+    {
+      text: `I walked seven wet miles along the canal
+just to tire my calves out
+before my memory could start replaying October.`,
+      style: "short"
+    },
+    {
+      text: `The strangest ache of losing someone
+who is still walking the same earth
+is knowing you share the same grey sky,
+the same late trains,
+the same sharp autumn wind—
+
+and yet you have lost the right
+to knock on a single wooden door.`
+    },
+    {
+      title: "son",
+      text: `My mother asked over a crackling line
+whether I was eating proper dinners.
+
+I told her yes without blinking,
+while staring at half a loaf of rye
+I had not untied since Sunday.`
+    },
+    {
+      text: `I stopped asking why things unraveled
+the afternoon I noticed
+no explanation could refund a single hour.`,
+      style: "short"
+    },
+    {
+      title: "november",
+      text: `There was a full week in November
+when the hardwood felt truer than the mattress.
+
+So I lay flat on the boards
+studying a hairline crack in the ceiling plaster,
+letting gravity carry the coat
+my spine was tired of wearing.`,
+      art: "emptyChair"
+    },
+    {
+      text: `Someone stepped onto the commuter train wearing your cedar perfume,
+and my ribcage clicked shut like an old iron latch.
+
+Astonishing how a breath of air
+can haul a man back six months
+before the train even clears the tunnel.`
+    },
+    {
+      text: `You walked away like a clean page torn along the seam.
+I stayed behind sweeping dust from the baseboard,
+wondering how two people can step out of the exact same storm
+and only one of them walks home
+with rainwater still pooling in their shoes.`
+    },
+    {
+      entryTag: "ARCHIVE ENTRY 085 • BASEMENT",
+      title: "under construction",
+      text: `Do not mistake a quiet man for an empty one. Sometimes he is simply downstairs in the workshop of himself, sweeping wet plaster off the concrete, refusing to hang a sign on the door until the joists can hold a real roof again.`,
+      style: "fieldnote"
+    },
+    {
+      text: `I cleared the camera roll on a rainy Thursday—
+not out of spite,
+only out of simple mercy for the man I would be in spring.`,
+      style: "short"
+    },
+    {
+      text: `You taught me how to sit alone in a dim room
+without reaching for a screen or a bottle.
+
+The tuition was steep,
+but I finally kept the lesson.`
+    },
+    {
+      title: "the shift",
+      text: `Every man walks through one quiet wreck
+that retires the boy in him for good.
+
+Afterward he speaks a shade slower,
+promises half as loudly,
+and watches what people do with their hands
+rather than their introductions.`,
+      art: "ironKey"
+    },
+    {
+      text: `I forgave you on a pale morning
+while waiting for the toast to pop.
+
+Not because anyone asked,
+not because the ledger balanced,
+but because holding your name between my back teeth
+had started tasting like old copper.`
+    },
+    {
+      text: `The phone finally stopped feeling like an unexploded shell
+resting on the nightstand.
+
+That was the first real thaw.`,
+      style: "short"
+    },
+    {
+      title: "housekeeping",
+      text: `I stripped the sheets,
+propped both sash windows open to the cold air,
+and turned the writing desk toward the east light.
+
+Small funerals,
+carried out without flowers.`,
+      art: "openWindow"
+    },
+    {
+      text: `You were never a villain,
+and I was certainly no saint.
+
+We were simply two half-built houses
+trying to borrow each other's walls
+before the mortar had cured.`
+    },
+    {
+      text: `It took eleven months
+for the word "home"
+to stop sounding like your street corner
+and start sounding like my own unhurried breath.`
+    },
+    {
+      text: `One ordinary Thursday near dusk,
+I noticed I had not thought of you since breakfast.
+
+I did not pour a drink to celebrate.
+I simply shifted my bag to the other shoulder
+and kept walking.`,
+      style: "short"
+    },
+    {
+      text: `Lying on the cold floor taught me one quiet truth
+no bright afternoon ever bothered to mention:
+
+once you stop clutching what is already gone,
+your hands are finally free to carry something honest.`
+    },
+    {
+      title: "turning point",
+      text: `Thank you for the quiet you left behind.
+
+In the first winter it nearly pressed me flat.
+By April, it had become the cleanest room
+I ever laid a foundation in.`,
+      art: "stillWater"
+    }
+  ];
+
+  /* PART IV — THE FORGE (28 poems, Pages 115–142) */
+  const PART_IV_POEMS = [
+    {
+      entryTag: "ARCHIVE ENTRY 097 • 06:05 A.M.",
+      title: "first frost, open road",
+      text: `I unlocked the side door before six this morning
+with breath fogging white in the alley
+and felt an unfamiliar, unhurried gratitude
+for the afternoon that door behind me clicked shut.
+
+If I had stayed bent beneath that low ceiling,
+I would never have stepped onto the gravel
+and learned the actual length of my own stride.
+
+I am not building anything to be overheard across town.
+I just tightened my boots,
+turned the key in a clean lock,
+and started the day without once checking the rearview mirror.`,
+      style: "narrative",
+      art: "risingBird"
+    },
+    {
+      title: "tempering",
+      text: `Green timber warps the first time winter hits the sill.
+Only seasoned wood holds a square frame
+through rain, heat, and ten quiet years.`,
+      style: "short"
+    },
+    {
+      text: `I stopped standing on tiptoe to be chosen
+by people who still hesitate in front of their own mirrors.
+
+My week grew roomier,
+and my sleep stopped waking up at three.`
+    },
+    {
+      title: "the loose hinge",
+      text: `I spent half of Saturday morning
+fixing the brass hinge on the kitchen cupboard—
+the one that had squeaked for two years
+while I was busy chasing louder emergencies.
+
+Three turns of a screwdriver,
+a drop of machine oil,
+and the whole house closed without flinching.
+Strange how much peace hides inside small, neglected repairs.`,
+      style: "narrative",
+      art: "horizonMan"
+    },
+    {
+      text: `I learned to salt a pan properly for one,
+to eat at the wooden table without a glowing screen,
+to listen to rain on the drainpipe without feeling shortchanged.
+
+Once a man makes friends with an empty chair,
+nobody can ever sell him imitation warmth again.`
+    },
+    {
+      text: `You assumed leaving me in the gravel
+would teach me to keep my head down.
+
+Instead, it taught me how to read a compass
+when the streetlamps go out.`,
+      style: "short",
+      art: "forgeAnvil"
+    },
+    {
+      title: "what i want now",
+      text: `I have lost my appetite for spectacle.
+Spectacle blinds you for twelve seconds
+and leaves grey smoke in your collar.
+
+Give me a warm lamp on a scuffed pine table,
+unhurried conversation over plain bread,
+and someone whose word still stands upright
+when the season turns wet.`
+    },
+    {
+      text: `Pay attention to the quiet men in crowded rooms—
+the ones who never raise their elbows to claim space,
+never interrupt,
+never rush a handshake.
+
+Most of them bought that composure
+at a price they never bother itemizing.`
+    },
+    {
+      text: `I have closed the account
+for almost,
+for maybe next week,
+for midnight apologies that evaporate
+before the morning kettle cools.
+
+Either pull up a chair for the full meal
+or leave the porch light off.`
+    },
+    {
+      entryTag: "FIELD NOTE • APRIL",
+      title: "sunday bread",
+      text: `I walked four blocks to the corner bakery at eight this morning and carried a warm loaf home tucked inside my jacket. No grand announcement. No speech about survival. Just flour on my knuckles, a quiet street waking up after rain, and the sudden realization that I genuinely like the man living inside my skin now. He keeps small promises. He answers his phone calmly. He no longer negotiates his peace for temporary weather.`,
+      style: "fieldnote"
+    },
+    {
+      text: `I do not wish you sorrow,
+and I do not wish you restless nights.
+
+I only wish you an unhurried mirror—
+which, for anyone still running from themselves,
+is weight enough.`
+    },
+    {
+      text: `For months your absence felt like a missing rib.
+Then the bruise faded,
+and I saw it clearly—
+you were never part of the hull.
+You were a snag of wet rope
+holding a boat three yards from open water.`,
+      art: "stillWater"
+    },
+    {
+      title: "standards",
+      text: `Self-respect rarely looks cinematic.
+
+It looks like shutting off the lamp by ten,
+folding your shirt instead of tossing it on the floor,
+and declining to explain your own value
+a second time.`
+    },
+    {
+      text: `Do not mistake my caution for a closed heart.
+I still believe in opening the gate—
+
+I simply check whether a guest is carrying bread
+or carrying gravel
+before I unbolt the latch.`
+    },
+    {
+      title: "the returned book",
+      text: `I found your dog-eared copy of Chekhov behind the sofa,
+slipped it into a brown envelope,
+and left it with the building clerk without adding a note.
+
+Six months ago I would have lingered in the lobby
+rehearsing three clever ways to start a conversation.
+Today I stepped straight back into the sunlight
+and bought cherries on the walk home.`,
+      style: "narrative"
+    },
+    {
+      title: "the archive",
+      text: `Not every chapter asks to be rewritten.
+
+Some are meant to be sewn neatly into dark cloth,
+marked private,
+and set on a high pine shelf—
+honored for what they taught,
+never reopened out of boredom.`
+    },
+    {
+      text: `I noticed at a red light today
+that my jaw was unclenched
+and my shoulders were sitting where they belong.
+
+The body always knows it is safe
+weeks before the mind signs the paperwork.`,
+      style: "short",
+      art: "forgeAnvil"
+    },
+    {
+      text: `I stood beside the river at dawn
+watching grey current carve cleanly through limestone—
+without hurry,
+without theatre,
+without asking the bank for permission.
+
+That is the tempo I intend to keep.`
+    },
+    {
+      title: "strangers again",
+      text: `If our paths ever cross outside a station in the rain,
+I will not duck into a doorway,
+and I will not dig through old receipts.
+
+I will offer one steady nod
+with clear eyes—
+the way a traveler greets a town
+he once wintered in and outgrew.`
+    },
+    {
+      text: `People warn you that heartbreak turns a man cynical.
+They have it backwards.
+
+Heartbreak only turns you cynical
+if you refuse to let it make you precise.`
+    },
+    {
+      text: `The next time I give someone my evenings,
+it will not come from a hollow stomach.
+It will come from a stocked pantry.
+
+A steady well never begs
+for a passing cloud.`,
+      art: "horizonMan"
+    },
+    {
+      title: "unseen",
+      text: `I hold a quiet pride for the winter nights
+nobody witnessed me walk through—
+
+the unsent letters torn into quarters,
+the cold soup eaten standing up,
+the long blocks walked with my collar turned high,
+teaching my own chest how to stay warm.`
+    },
+    {
+      text: `You stepped past the wreckage
+assuming I would keep sitting among the splinters.
+
+You forgot
+I grew up knowing how to plane my own lumber.`,
+      style: "short"
+    },
+    {
+      entryTag: "ARCHIVE ENTRY 121 • WEDNESDAY",
+      title: "wednesday",
+      text: `Peace never arrives with brass instruments. It turns up unannounced on an ordinary Wednesday when the black coffee tastes clean, pale sunlight lands squarely across the oak floorboards, and you notice halfway through tying your shoes that your chest is no longer bracing for an impact that is never coming.`,
+      style: "fieldnote"
+    },
+    {
+      text: `Sweep the cold hearth clean.
+Keep only the heavy iron
+that can hold a kettle without bending.`,
+      style: "short"
+    },
+    {
+      title: "for the brothers",
+      text: `For every man who kept his voice level
+so nobody else at the table had to carry his weather—
+
+set the heavy suitcase down by the door.
+You crossed the cold stretch intact.
+You are allowed to rest your hands now.`,
+      art: "risingBird"
+    },
+    {
+      title: "april air",
+      text: `I drove out past the tollbooth with the driver's window rolled down,
+salt wind slapping the sleeve of my jacket,
+no playlist queued, no phone lighting the dashboard.
+
+I did not come out of that year untouched—
+I came out unhurried.
+And nothing in this city can rush me
+into shrinking again.`,
+      style: "narrative"
+    },
+    {
+      entryTag: "FINAL ARCHIVE ENTRY • NO. 125",
+      title: "closing the ledger",
+      text: `Close the linen cover gently.
+
+Everything that hurt in these pages
+has already paid its rent and moved on.
+What remains is clean timber,
+steady hands,
+and a man finally at ease in his own house.`,
+      signed: true,
+      art: "match",
+      artPos: "pos-bottom-center"
+    }
+  ];
+
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* ==========================================================================
+     BUILD ALL 154 BOOK FACES (77 DOUBLE-SIDED SHEETS: FRONT COVER + 150 PAGES + ENDPAPERS + BACK COVER)
+     Face 0: Front Cover
+     Face 1: Inside Front Endpaper
+     Face 2..151: Pages 1..150 (Odd pages always right/recto, Even pages always left/verso!)
+     Face 152: Inside Back Endpaper
+     Face 153: Back Cover
+     ========================================================================== */
+  function buildAllFaces() {
+    const faces = [];
+    const indexEntries = [];
+
+    function addPoemFace(poem, pageNum, runningPart) {
+      const firstLine = poem.text.split("\n")[0].trim();
+      indexEntries.push({ firstLine, title: poem.title || "", pageNum });
+
+      const styleClass = poem.style === "fieldnote"
+        ? "style-fieldnote"
+        : poem.style === "prose"
+          ? "style-prose"
+          : poem.style === "short"
+            ? "style-short"
+            : poem.style === "narrative"
+              ? "style-narrative"
+              : (poem.text.length > 340 ? "style-long" : "");
+
+      const headerHTML = (poem.entryTag || poem.title)
+        ? `<div class="poem-header">
+            ${poem.entryTag ? `<div class="poem-entry-tag">${escapeHTML(poem.entryTag)}</div>` : ""}
+            ${poem.title ? `<h3 class="poem-title-top">${escapeHTML(poem.title)}</h3><div class="poem-title-rule"></div>` : ""}
+          </div>`
+        : "";
+
+      const artHTML = poem.art && ART[poem.art]
+        ? `<div class="poem-illustration ${poem.artPos || ""}">${ART[poem.art]}</div>`
+        : "";
+
+      const sigHTML = poem.signed
+        ? `<div class="poem-sig">— irish</div>`
+        : "";
+
+      faces.push({
+        label: `Page ${pageNum}`,
+        pageNum,
+        html: `
+          <div class="book-page">
+            <div class="page-header-meta">
+              <span>${pageNum % 2 === 0 ? "ash &amp; iron" : runningPart}</span>
+              <span>irish</span>
+            </div>
+            <div class="poem-canvas ${poem.style === "short" ? "is-fragment" : ""}">
+              ${headerHTML}
+              <div class="poem-text ${styleClass}">${escapeHTML(poem.text)}</div>
+              ${sigHTML}
+              ${poem.artPos === "pos-bottom-center" ? artHTML : ""}
+            </div>
+            ${poem.artPos !== "pos-bottom-center" ? artHTML : ""}
+            <div class="page-number">${pageNum}</div>
+          </div>
+        `
+      });
+    }
+
+    function addPartOpener(partNumRoman, title, subtitle, artKey, pageNum) {
+      faces.push({
+        label: `Page ${pageNum}`,
+        pageNum,
+        html: `
+          <div class="book-page part-opener">
+            <div class="part-art">${ART[artKey]}</div>
+            <div class="part-num">part ${partNumRoman}</div>
+            <h2 class="part-heading">${title}</h2>
+            <p class="part-sub">${subtitle}</p>
+            <div class="page-number">${pageNum}</div>
+          </div>
+        `
+      });
+    }
+
+    function addPartEpigraph(quote, note, pageNum) {
+      faces.push({
+        label: `Page ${pageNum}`,
+        pageNum,
+        html: `
+          <div class="book-page">
+            <div class="center-stack">
+              <p style="font-size: 16.5px; line-height: 1.85; max-width: 310px; font-style: italic; color: var(--ink-soft);">${quote}</p>
+              <p style="font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--ink-faint); margin-top: 16px;">${note}</p>
+            </div>
+            <div class="page-number">${pageNum}</div>
+          </div>
+        `
+      });
+    }
+
+    /* ---- FACE 0: FRONT COVER ---- */
+    faces.push({
+      label: "Front Cover",
+      isCover: true,
+      html: `
+        <div class="book-page cover-front">
+          <div class="cover-frame"></div>
+          <div class="cover-top-stamp">
+            <div>POEMS &amp; FIELD NOTES</div>
+            <div class="red-pill">ONLINE EDITION</div>
+          </div>
+          <div class="cover-center">
+            <div class="cover-art-wrap">${ART.coverEmblem}</div>
+            <h1 class="cover-title">ash &amp; iron</h1>
+            <div class="cover-rule"></div>
+            <p class="cover-subtitle">poems, field notes &amp; quiet reckonings</p>
+          </div>
+          <div class="cover-bottom">
+            <div class="cover-author">
+              <small>written by</small>
+              irish
+            </div>
+            <div class="cover-archive-foot">MS-IR-2026-001 &bull; 150 PAGES &bull; ONLINE EDITION</div>
+          </div>
+          <div class="cover-open-cue">click or swipe to open &rarr;</div>
+        </div>
+      `
+    });
+
+    /* ---- FACE 1: INSIDE FRONT ENDPAPER ---- */
+    faces.push({
+      label: "Inside Cover",
+      isEndpaper: true,
+      html: `
+        <div class="book-page endpaper-dark">
+          <div style="border: 1px solid rgba(217, 203, 179, 0.2); padding: 28px 34px; max-width: 280px;">
+            <div style="font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.24em; text-transform: uppercase; color: #b5a894;">EX LIBRIS</div>
+            <div style="width: 36px; height: 1px; background: rgba(217, 203, 179, 0.3); margin: 16px auto;"></div>
+            <div style="font-family: var(--display); font-size: 24px; color: #efe5d5; letter-spacing: 0.12em;">irish</div>
+            <div style="font-family: var(--mono); font-size: 8px; letter-spacing: 0.18em; color: #7a7063; margin-top: 10px;">REF. MS-IR-2026-001</div>
+          </div>
+        </div>
+      `
+    });
+
+    /* ---- FACE 2: PAGE 1 ARCHIVAL REGISTRY SLIP ---- */
+    faces.push({
+      label: "Page 1",
+      pageNum: 1,
+      html: `
+        <div class="book-page">
+          <div class="slip-box">
+            <div class="slip-kicker">
+              <span>ARCHIVE REGISTRY</span>
+              <span>ONLINE EDITION</span>
+            </div>
+            <table class="slip-table">
+              <tr><td>Title</td><td>ash &amp; iron</td></tr>
+              <tr><td>Author</td><td>Irish (Original Manuscript)</td></tr>
+              <tr><td>Classification</td><td>Poetry — Online Edition</td></tr>
+              <tr><td>Archive Reference</td><td>MS-IR-2026-001</td></tr>
+              <tr><td>Pagination</td><td>150 Numbered Pages (Four Acts)</td></tr>
+              <tr><td>Commercial ISBN</td><td>None Assigned</td></tr>
+              <tr><td>Format</td><td>5.5 &times; 8.5 in Page Layout</td></tr>
+            </table>
+            <p class="slip-note">
+              This manuscript is preserved as an original archive volume. Every poem, narrative scene, and field note herein was written by Irish and is presented here for readers.
+            </p>
+          </div>
+          <div class="page-number">1</div>
+        </div>
+      `
+    });
+
+    /* ---- FACE 3: PAGE 2 HALF-TITLE ---- */
+    faces.push({
+      label: "Page 2",
+      pageNum: 2,
+      html: `
+        <div class="book-page">
+          <div class="center-stack">
+            <h2 class="half-title">ash &amp; iron</h2>
+            <p style="font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.24em; color: var(--ink-faint); margin-top: 14px;">THE ARCHIVE MANUSCRIPT</p>
+          </div>
+          <div class="page-number">2</div>
+        </div>
+      `
+    });
+
+    /* ---- FACE 4: PAGE 3 FRONTISPIECE ---- */
+    faces.push({
+      label: "Page 3",
+      pageNum: 3,
+      html: `
+        <div class="book-page">
+          <div class="center-stack">
+            <div style="width: 196px; height: 196px; margin-bottom: 24px;">${ART.frontispiece}</div>
+            <p style="font-family: var(--serif); font-style: italic; font-size: 15.5px; color: var(--ink-soft); max-width: 260px; line-height: 1.7;">
+              “Nothing in a house breaks all at once;<br/>and nothing in a man mends overnight.”
+            </p>
+          </div>
+          <div class="page-number">3</div>
+        </div>
+      `
+    });
+
+    /* ---- FACE 5: PAGE 4 FULL TITLE PAGE ---- */
+    faces.push({
+      label: "Page 4",
+      pageNum: 4,
+      html: `
+        <div class="book-page full-title-page">
+          <div>
+            <h1>ash &amp; iron</h1>
+            <p class="sub">poems, field notes &amp; quiet reckonings</p>
+            <div style="width: 44px; height: 1px; background: var(--ink-faint); margin: 28px auto 0;"></div>
+            <div class="byline">irish</div>
+          </div>
+          <div class="imprint">
+            ONLINE EDITION<br/>
+            MANUSCRIPT REF. MS-IR-2026-001<br/>
+            ALL RIGHTS RESERVED
+          </div>
+          <div class="page-number">4</div>
+        </div>
+      `
+    });
+
+    /* ---- FACE 6: PAGE 5 COPYRIGHT & PRIVATE ARCHIVE NOTICE ---- */
+    faces.push({
+      label: "Page 5",
+      pageNum: 5,
+      html: `
+        <div class="book-page">
+          <div class="copyright-block">
+            <div class="copyright-stamp">ONLINE EDITION</div>
+            <p><strong>ash &amp; iron</strong><br/>Copyright &copy; 2026 by Irish. All rights reserved.</p>
+            <p>No part of this work may be copied, reproduced, or redistributed without the written consent of the author, except for brief quotations in reviews. No ISBN has been registered.</p>
+            <p>All poems, narrative pieces, archival field notes, and line drawings are original works composed for this edition. Names, timestamps, and geographic references reflect personal memory and literary composition.</p>
+            <p style="font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; color: var(--ink-faint); margin-top: 22px;">
+              ARCHIVE SERIAL: MS-IR-2026-001<br/>
+              TEXT SET IN EB GARAMOND &amp; CORMORANT GARAMOND<br/>
+              FIRST ONLINE IMPRESSION
+            </p>
+          </div>
+          <div class="page-number">5</div>
+        </div>
+      `
+    });
+
+    /* ---- FACE 7: PAGE 6 DEDICATION & EPIGRAPH ---- */
+    faces.push({
+      label: "Page 6",
+      pageNum: 6,
+      html: `
+        <div class="book-page">
+          <div class="center-stack" style="gap: 42px;">
+            <div class="dedication-text">
+              for the quiet men who drove the long way home<br/>
+              just to finish a thought in peace—<br/>
+              and for every woman who listened closely enough<br/>
+              to hear what was never spoken aloud.
+            </div>
+            <div style="width: 34px; height: 1px; background: var(--ink-faint); opacity: 0.5;"></div>
+            <div>
+              <p style="font-size: 16.5px; line-height: 1.82; max-width: 310px; font-style: italic; margin: 0;">
+                “Green timber warps the first time winter hits the sill.<br/>
+                Only seasoned wood holds a square frame<br/>
+                through rain, heat, and ten quiet years.”
+              </p>
+              <p style="font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--ink-faint); margin-top: 14px;">— ARCHIVE NOTEBOOK, ENTRY IV</p>
+            </div>
+          </div>
+          <div class="page-number">6</div>
+        </div>
+      `
+    });
+
+    /* ---- FACE 8: PAGE 7 AUTHOR'S PREFACE ---- */
+    faces.push({
+      label: "Page 7",
+      pageNum: 7,
+      html: `
+        <div class="book-page">
+          <div class="page-header-meta"><span>preface</span><span>ash &amp; iron</span></div>
+          <div class="prose-matter">
+            <h2>a note from the desk</h2>
+            <p>Most men are taught early how to carry heavy things without altering their stride. We learn to pack our luggage tightly, speak in short sentences when a room grows tense, and assume that silence is the same thing as endurance.</p>
+            <p>These 150 pages began on the backs of receipts, in parked cars after rain, and in cloth-bound notebooks kept beside a reading lamp long past midnight. They were never meant for a publisher’s shelf or a loud stage.</p>
+            <p>They follow four seasons of one ordinary life: arriving recklessly in love (<em>the match</em>), enduring the quiet erosion of staying too long (<em>the rust</em>), learning to sit honestly inside an empty room (<em>the quiet</em>), and finally building a steadier house (<em>the forge</em>).</p>
+            <p style="font-style: italic; margin-top: 22px; color: var(--ink-soft);">— irish</p>
+          </div>
+          <div class="page-number">7</div>
+        </div>
+      `
+    });
+
+    /* ---- FACE 9: PAGE 8 TABLE OF CONTENTS (1/2) ---- */
+    faces.push({
+      label: "Page 8",
+      pageNum: 8,
+      html: `
+        <div class="book-page">
+          <div class="page-header-meta"><span>ash &amp; iron</span><span>contents</span></div>
+          <h2 class="toc-title">contents</h2>
+          <ul class="toc-list">
+            <li class="toc-item" data-jump="1"><span>archival registry slip</span><span class="toc-dots"></span><span class="toc-pg">1</span></li>
+            <li class="toc-item" data-jump="7"><span>preface: a note from the desk</span><span class="toc-dots"></span><span class="toc-pg">7</span></li>
+            <li class="toc-item" data-jump="10"><span>prologue: for the one holding this</span><span class="toc-dots"></span><span class="toc-pg">10</span></li>
+            <li class="toc-item toc-part" data-jump="11"><span>part i — the match</span><span class="toc-dots"></span><span class="toc-pg">11</span></li>
+            <li class="toc-item toc-sub" data-jump="13"><span>november, third floor</span><span class="toc-dots"></span><span class="toc-pg">13</span></li>
+            <li class="toc-item toc-sub" data-jump="17"><span>blue gas, midnight</span><span class="toc-dots"></span><span class="toc-pg">17</span></li>
+            <li class="toc-item toc-sub" data-jump="22"><span>blueprints (field note)</span><span class="toc-dots"></span><span class="toc-pg">22</span></li>
+            <li class="toc-item toc-sub" data-jump="27"><span>recognition</span><span class="toc-dots"></span><span class="toc-pg">27</span></li>
+            <li class="toc-item toc-sub" data-jump="33"><span>shoebox inventory</span><span class="toc-dots"></span><span class="toc-pg">33</span></li>
+            <li class="toc-item toc-sub" data-jump="43"><span>october on the highway</span><span class="toc-dots"></span><span class="toc-pg">43</span></li>
+            <li class="toc-item toc-part" data-jump="45"><span>part ii — the rust</span><span class="toc-dots"></span><span class="toc-pg">45</span></li>
+            <li class="toc-item toc-sub" data-jump="47"><span>habituation</span><span class="toc-dots"></span><span class="toc-pg">47</span></li>
+            <li class="toc-item toc-sub" data-jump="48"><span>slow frost</span><span class="toc-dots"></span><span class="toc-pg">48</span></li>
+            <li class="toc-item toc-sub" data-jump="52"><span>the wager (field note)</span><span class="toc-dots"></span><span class="toc-pg">52</span></li>
+            <li class="toc-item toc-sub" data-jump="63"><span>the drive back</span><span class="toc-dots"></span><span class="toc-pg">63</span></li>
+            <li class="toc-item toc-sub" data-jump="78"><span>ceasefire</span><span class="toc-dots"></span><span class="toc-pg">78</span></li>
+          </ul>
+          <div class="page-number">8</div>
+        </div>
+      `
+    });
+
+    /* ---- FACE 10: PAGE 9 TABLE OF CONTENTS (2/2) ---- */
+    faces.push({
+      label: "Page 9",
+      pageNum: 9,
+      html: `
+        <div class="book-page">
+          <div class="page-header-meta"><span>contents</span><span>ash &amp; iron</span></div>
+          <h2 class="toc-title">contents <span style="font-size: 14px; color: var(--ink-faint); font-style: italic;">(continued)</span></h2>
+          <ul class="toc-list">
+            <li class="toc-item toc-part" data-jump="79"><span>part iii — the quiet</span><span class="toc-dots"></span><span class="toc-pg">79</span></li>
+            <li class="toc-item toc-sub" data-jump="81"><span>read, 11:08 p.m.</span><span class="toc-dots"></span><span class="toc-pg">81</span></li>
+            <li class="toc-item toc-sub" data-jump="83"><span>how men break</span><span class="toc-dots"></span><span class="toc-pg">83</span></li>
+            <li class="toc-item toc-sub" data-jump="90"><span>aisle four (field note)</span><span class="toc-dots"></span><span class="toc-pg">90</span></li>
+            <li class="toc-item toc-sub" data-jump="98"><span>november</span><span class="toc-dots"></span><span class="toc-pg">98</span></li>
+            <li class="toc-item toc-sub" data-jump="104"><span>the shift</span><span class="toc-dots"></span><span class="toc-pg">104</span></li>
+            <li class="toc-item toc-sub" data-jump="112"><span>turning point</span><span class="toc-dots"></span><span class="toc-pg">112</span></li>
+            <li class="toc-item toc-part" data-jump="113"><span>part iv — the forge</span><span class="toc-dots"></span><span class="toc-pg">113</span></li>
+            <li class="toc-item toc-sub" data-jump="115"><span>first frost, open road</span><span class="toc-dots"></span><span class="toc-pg">115</span></li>
+            <li class="toc-item toc-sub" data-jump="118"><span>the loose hinge</span><span class="toc-dots"></span><span class="toc-pg">118</span></li>
+            <li class="toc-item toc-sub" data-jump="124"><span>sunday bread (field note)</span><span class="toc-dots"></span><span class="toc-pg">124</span></li>
+            <li class="toc-item toc-sub" data-jump="138"><span>wednesday</span><span class="toc-dots"></span><span class="toc-pg">138</span></li>
+            <li class="toc-item toc-sub" data-jump="142"><span>closing the ledger</span><span class="toc-dots"></span><span class="toc-pg">142</span></li>
+            <li class="toc-item toc-part" data-jump="143"><span>back matter</span><span class="toc-dots"></span><span class="toc-pg">143</span></li>
+            <li class="toc-item toc-sub" data-jump="143"><span>epilogue &amp; acknowledgements</span><span class="toc-dots"></span><span class="toc-pg">143</span></li>
+            <li class="toc-item toc-sub" data-jump="145"><span>index of first lines</span><span class="toc-dots"></span><span class="toc-pg">145</span></li>
+            <li class="toc-item toc-sub" data-jump="148"><span>about irish, colophon &amp; seal</span><span class="toc-dots"></span><span class="toc-pg">148</span></li>
+          </ul>
+          <div class="page-number">9</div>
+        </div>
+      `
+    });
+
+    /* ---- FACE 11: PAGE 10 PROLOGUE ---- */
+    addPoemFace(PROLOGUE_POEM, 10, "prologue");
+
+    /* ---- PART I: PAGES 11–44 ---- */
+    addPartOpener("i", "the match", "on arriving recklessly, leaving the window unlatched, and mistaking speed for permanence", "match", 11);
+    addPartEpigraph("“Every quiet house remembers the afternoon<br/>someone first kicked off their boots by the door.”", "ARCHIVE NOTEBOOK • PART I", 12);
+    PART_I_POEMS.forEach((p, idx) => addPoemFace(p, 13 + idx, "part i — the match"));
+
+    /* ---- PART II: PAGES 45–78 ---- */
+    addPartOpener("ii", "the rust", "on staying after the temperature drops, rehearsing ordinary sentences, and the slow arithmetic of endurance", "rustChain", 45);
+    addPartEpigraph("“Iron rarely snaps under a sudden hammer.<br/>It loosens silently where water collects in the dark.”", "ARCHIVE NOTEBOOK • PART II", 46);
+    PART_II_POEMS.forEach((p, idx) => addPoemFace(p, 47 + idx, "part ii — the rust"));
+
+    /* ---- PART III: PAGES 79–112 ---- */
+    addPartOpener("iii", "the quiet", "on empty coffee mugs, parked cars beneath streetlights, and how a man listens to a house grow still", "emptyChair", 79);
+    addPartEpigraph("“Silence is only frightening until you realize<br/>it is not chasing you out of the room.”", "ARCHIVE NOTEBOOK • PART III", 80);
+    PART_III_POEMS.forEach((p, idx) => addPoemFace(p, 81 + idx, "part iii — the quiet"));
+
+    /* ---- PART IV: PAGES 113–142 ---- */
+    addPartOpener("iv", "the forge", "on small neglected repairs, sunday bread, unhurried mornings, and stepping back into open air", "forgeAnvil", 113);
+    addPartEpigraph("“You do not rebuild a life with speeches.<br/>You rebuild it with oil on a hinge and clean sleep.”", "ARCHIVE NOTEBOOK • PART IV", 114);
+    PART_IV_POEMS.forEach((p, idx) => addPoemFace(p, 115 + idx, "part iv — the forge"));
+
+    /* ---- PAGE 143: EPILOGUE ---- */
+    faces.push({
+      label: "Page 143",
+      pageNum: 143,
+      html: `
+        <div class="book-page">
+          <div class="page-header-meta"><span>epilogue</span><span>ash &amp; iron</span></div>
+          <div class="prose-matter">
+            <h2>after the ledger closes</h2>
+            <p>If you have read this far, you have walked through four rooms of a house I no longer live in, though I still keep the key in a cedar bowl by the door.</p>
+            <p>Nothing in these pages was written to settle a score. People cross our thresholds with the weather they know how to carry, and sometimes the kindest sentence two travelers can offer one another is an honest goodbye before the road disappears altogether.</p>
+            <p>Take whatever line sat cleanly in your chest and leave the rest between these boards. The kettle is on, the window is unlatched, and morning has arrived right on schedule.</p>
+            <p style="font-style: italic; margin-top: 24px; color: var(--ink-soft);">— irish</p>
+          </div>
+          <div class="page-number">143</div>
+        </div>
+      `
+    });
+
+    /* ---- PAGE 144: ACKNOWLEDGEMENTS ---- */
+    faces.push({
+      label: "Page 144",
+      pageNum: 144,
+      html: `
+        <div class="book-page">
+          <div class="page-header-meta"><span>ash &amp; iron</span><span>acknowledgements</span></div>
+          <div class="prose-matter">
+            <h2>acknowledgements</h2>
+            <p>To the late-night diners that never rushed a single cup of black coffee, and to the quiet friends who knew when to pour a glass without asking for the full story.</p>
+            <p>To my mother, for the Sunday phone calls that kept the lamp lit even when I told her I was eating fine.</p>
+            <p>To my father, whose work-worn hands taught me the patience of wood, iron, and keeping a promise long after applause fades.</p>
+            <p>And to the unnamed season that dismantled everything I thought I knew about love—thank you for leaving enough honest timber behind to build something truer.</p>
+          </div>
+          <div class="page-number">144</div>
+        </div>
+      `
+    });
+
+    /* ---- PAGES 145–147: AUTO-GENERATED INDEX OF FIRST LINES (3 PAGES) ---- */
+    const sortedIndex = [...indexEntries].sort((a, b) => a.firstLine.localeCompare(b.firstLine));
+    const perPage = Math.ceil(sortedIndex.length / 3);
+    for (let p = 0; p < 3; p++) {
+      const slice = sortedIndex.slice(p * perPage, (p + 1) * perPage);
+      const pgNum = 145 + p;
+      const rowsHTML = slice.map(item => `
+        <li data-jump="${item.pageNum}">
+          <span class="index-line-text">${escapeHTML(item.firstLine)}</span>
+          <span class="index-line-pg">${item.pageNum}</span>
+        </li>
+      `).join("");
+
+      faces.push({
+        label: `Page ${pgNum}`,
+        pageNum: pgNum,
+        html: `
+          <div class="book-page">
+            <div class="page-header-meta"><span>index of first lines</span><span>${p + 1} / 3</span></div>
+            <h2 class="toc-title" style="font-size: 22px; margin-bottom: 12px;">index of first lines</h2>
+            <ul class="index-list">${rowsHTML}</ul>
+            <div class="page-number">${pgNum}</div>
+          </div>
+        `
+      });
+    }
+
+    /* ---- PAGE 148: ABOUT THE AUTHOR ---- */
+    faces.push({
+      label: "Page 148",
+      pageNum: 148,
+      html: `
+        <div class="book-page">
+          <div class="page-header-meta"><span>about the author</span><span>irish</span></div>
+          <div class="prose-matter">
+            <div style="width: 96px; height: 96px; margin-bottom: 18px;">${ART.horizonMan}</div>
+            <h2>about irish</h2>
+            <p><strong>irish</strong> is a writer and archivist whose work examines love, quiet masculinity, grief, and the unhurried discipline of rebuilding a life.</p>
+            <p>Working across spare lyric verse, narrative scenes, and timestamped archival field notes, he avoids ornament in favor of ordinary lived detail—parked cars, kitchen hinges, grocery aisles, and late-night tables.</p>
+            <p><em>ash &amp; iron</em> is kept as an archive manuscript and shared here for readers. When he is not writing late into the night, he keeps cloth-bound notebooks, black coffee, and rooms with open windows.</p>
+          </div>
+          <div class="page-number">148</div>
+        </div>
+      `
+    });
+
+    /* ---- PAGE 149: COLOPHON ---- */
+    faces.push({
+      label: "Page 149",
+      pageNum: 149,
+      html: `
+        <div class="book-page">
+          <div class="page-header-meta"><span>ash &amp; iron</span><span>colophon</span></div>
+          <div class="center-stack" style="max-width: 340px; margin: auto;">
+            <p style="font-family: var(--mono); font-size: 9px; letter-spacing: 0.24em; color: var(--ink-faint); margin-bottom: 20px;">COLOPHON</p>
+            <p style="font-size: 14.5px; line-height: 1.82; color: var(--ink-soft);">
+              This edition of <em>ash &amp; iron</em> was composed by Irish and formatted at classic 5.5 &times; 8.5 inch trade-poetry proportions across 150 numbered pages.
+            </p>
+            <p style="font-size: 14.5px; line-height: 1.82; color: var(--ink-soft); margin-top: 10px;">
+              Body text is set in EB Garamond; display titles in Cormorant Garamond; archival stamps and ledger notes in Space Mono. Illustrations were rendered in minimalist ink linework for this work.
+            </p>
+            <div style="width: 40px; height: 1px; background: var(--ink-faint); margin: 22px auto;"></div>
+            <p style="font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.18em; color: var(--ink-faint);">
+              ONLINE EDITION &bull; MS-IR-2026-001
+            </p>
+          </div>
+          <div class="page-number">149</div>
+        </div>
+      `
+    });
+
+    /* ---- PAGE 150: AUTHENTICATION & SIGNATURE ---- */
+    faces.push({
+      label: "Page 150",
+      pageNum: 150,
+      html: `
+        <div class="book-page">
+          <div class="slip-box" style="text-align: center; padding: 36px 28px;">
+            <div class="slip-kicker">
+              <span>AUTHENTICATION LEAF</span>
+              <span>COPY NO. 001</span>
+            </div>
+            <p style="font-size: 14.5px; line-height: 1.78; color: var(--ink-soft); margin: 18px 0 24px;">
+              This certifies that the preceding 150 pages constitute the complete manuscript of <em>ash &amp; iron</em>, authored and authenticated by Irish.
+            </p>
+            <div style="margin: 12px auto 6px; color: var(--ink);">${ART.irishSignature}</div>
+            <div style="width: 190px; height: 1px; background: var(--ink-faint); margin: 0 auto 10px;"></div>
+            <div style="font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--ink-soft);">IRISH &bull; AUTHOR SIGNATURE</div>
+            <div style="margin-top: 26px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.14em; color: var(--ink-faint); border-top: 1px dashed rgba(120,110,95,0.35); padding-top: 12px;">
+              <span>ONLINE EDITION</span>
+              <span>REF: MS-IR-2026-001</span>
+            </div>
+          </div>
+          <div class="page-number">150</div>
+        </div>
+      `
+    });
+
+    /* ---- FACE 152: INSIDE BACK ENDPAPER ---- */
+    faces.push({
+      label: "Inside Back",
+      isEndpaper: true,
+      html: `
+        <div class="book-page endpaper-dark">
+          <div style="font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.24em; color: #7a7063; text-transform: uppercase;">
+            END OF MANUSCRIPT<br/>
+            <span style="display:inline-block; margin-top: 10px; color: #b5a894;">MS-IR-2026-001 &bull; IRISH</span>
+          </div>
+        </div>
+      `
+    });
+
+    /* ---- FACE 153: BACK COVER ---- */
+    faces.push({
+      label: "Back Cover",
+      isCover: true,
+      html: `
+        <div class="book-page cover-back">
+          <div class="cover-frame"></div>
+          <div class="cover-top-stamp">
+            <div>POEMS &amp; FIELD NOTES BY IRISH</div>
+          </div>
+          <div>
+            <div class="back-quote">
+              “A man's grief is a remarkably well-behaved animal.<br/>
+              It irons its collar on time, pays the bill before the fifth—<br/>
+              and sits in a parked car for forty minutes<br/>
+              unable to turn the key back to off.”
+              <span class="back-quote-sig">— irish, from part iii: the quiet</span>
+            </div>
+            <p class="back-blurb">
+              Written in the quiet hours when a man stops performing strength and starts telling the truth, <em>ash &amp; iron</em> is an intimate 150-page manuscript of original lyric poetry, narrative scenes, and timestamped archival field notes. Moving across four distinct seasons—<em>the match</em>, <em>the rust</em>, <em>the quiet</em>, and <em>the forge</em>—Irish traces reckless love, silent heartbreak, and the grounded, unhurried peace that follows.
+            </p>
+            <p class="back-blurb" style="margin-top: 12px; color: #9c907e; font-style: italic; font-size: 13.5px;">
+              Copyright &copy; 2026 by Irish. All rights reserved.
+            </p>
+          </div>
+          <div class="back-footer-grid">
+            <div class="archive-stamp-box">
+              <strong>ONLINE EDITION</strong>
+              AUTHOR: IRISH<br/>
+              ARCHIVE REF: MS-IR-2026-001<br/>
+              EXTENT: 150 PAGES &bull; POETRY<br/>
+              NO ISBN
+            </div>
+            <div class="archive-seal-circle">
+              <span>ASH</span>
+              <strong style="font-size: 8px; letter-spacing: 0.14em;">&amp;</strong>
+              <span>IRON</span>
+            </div>
+          </div>
+        </div>
+      `
+    });
+
+    return faces;
+  }
+
+  /* ==========================================================================
+     SYNTHESIZED PAPER-TURN AUDIO (PURE WEB AUDIO API, ZERO EXTERNAL FILES)
+     ========================================================================== */
+  let audioCtx = null;
+  let soundEnabled = true;
+
+  function playPaperFlipSound() {
+    if (!soundEnabled) return;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const duration = 0.22;
+      const sampleRate = audioCtx.sampleRate;
+      const bufferSize = Math.floor(sampleRate * duration);
+      const buffer = audioCtx.createBuffer(1, bufferSize, sampleRate);
+      const data = buffer.getChannelData(0);
+
+      for (let i = 0; i < bufferSize; i++) {
+        const t = i / bufferSize;
+        const env = Math.sin(t * Math.PI) * Math.pow(1 - t, 0.7);
+        data[i] = (Math.random() * 2 - 1) * env * 0.24;
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(1100, audioCtx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(2400, audioCtx.currentTime + duration * 0.65);
+      filter.Q.value = 1.4;
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.28, audioCtx.currentTime + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start();
+    } catch (err) {
+      // Silently ignore autoplay restrictions
+    }
+  }
+
+  /* ==========================================================================
+     3D HARDCOVER BOOK ENGINE (SPREAD MODE + MOBILE SINGLE-PAGE MODE)
+     ========================================================================== */
+  const ALL_FACES = buildAllFaces();
+  const TOTAL_FACES = ALL_FACES.length; // 154 faces (0..153)
+  const MAX_SPREAD = TOTAL_FACES / 2;   // 77 (0..77)
+
+  const state = {
+    singleMode: window.innerWidth < 860,
+    manualLayoutOverride: false,
+    spreadIndex: 0,     // Used in 2-page spread mode (0 = closed front, 77 = closed back)
+    faceIndex: 0,       // Used in single-page mode (0..153)
+    isAnimating: false
+  };
+
+  // DOM References
+  const physicalBook = document.getElementById("physical-book");
+  const slotLeft = document.getElementById("slot-left");
+  const slotRight = document.getElementById("slot-right");
+  const leftScaler = document.getElementById("left-scaler");
+  const rightScaler = document.getElementById("right-scaler");
+  const flipLayer = document.getElementById("flip-layer");
+  const shadowLeft = document.getElementById("shadow-left");
+  const shadowRight = document.getElementById("shadow-right");
+  const dockStatus = document.getElementById("dock-status");
+  const dockScrubber = document.getElementById("dock-scrubber");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const btnSound = document.getElementById("btn-sound");
+  const btnLayout = document.getElementById("btn-layout");
+  const btnDrawer = document.getElementById("btn-drawer");
+  const btnCloseDrawer = document.getElementById("btn-close-drawer");
+  const drawer = document.getElementById("archive-drawer");
+  const drawerBackdrop = document.getElementById("drawer-backdrop");
+  const toastEl = document.getElementById("toast-notice");
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("visible"), 2000);
+  }
+
+  /* Responsive scaling so the physical 5.5 x 8.5 book always fits cleanly on any screen */
+  function updateBookScale() {
+    if (!state.manualLayoutOverride) {
+      const shouldBeSingle = window.innerWidth < 860;
+      if (shouldBeSingle !== state.singleMode) {
+        if (shouldBeSingle) {
+          state.faceIndex = state.spreadIndex === 0 ? 0 : Math.min(TOTAL_FACES - 1, state.spreadIndex * 2);
+        } else {
+          state.spreadIndex = state.faceIndex === 0 ? 0 : Math.min(MAX_SPREAD, Math.ceil(state.faceIndex / 2));
+        }
+        state.singleMode = shouldBeSingle;
+      }
+    }
+
+    physicalBook.classList.toggle("single-mode", state.singleMode);
+    btnLayout.textContent = state.singleMode ? "Single" : "Spread";
+
+    const topBottomPad = 148;
+    const sidePad = state.singleMode ? 36 : 74;
+    const availW = Math.max(260, window.innerWidth - sidePad);
+    const availH = Math.max(360, window.innerHeight - topBottomPad);
+
+    const bookLogicalW = state.singleMode ? 528 : 1056;
+    const bookLogicalH = 816;
+
+    const scaleW = availW / bookLogicalW;
+    const scaleH = availH / bookLogicalH;
+    const scale = Math.min(scaleW, scaleH, 0.94);
+
+    document.documentElement.style.setProperty("--book-scale", scale.toFixed(4));
+    renderStaticView();
+  }
+
+  function getSpreadFaces(spreadIdx) {
+    if (spreadIdx <= 0) return { left: null, right: ALL_FACES[0] };
+    if (spreadIdx >= MAX_SPREAD) return { left: ALL_FACES[TOTAL_FACES - 1], right: null };
+    return {
+      left: ALL_FACES[spreadIdx * 2 - 1],
+      right: ALL_FACES[spreadIdx * 2]
+    };
+  }
+
+  function updatePaperStacks() {
+    const progress = state.singleMode
+      ? state.faceIndex / (TOTAL_FACES - 1)
+      : state.spreadIndex / MAX_SPREAD;
+    const leftPx = Math.round(progress * 14);
+    const rightPx = Math.round((1 - progress) * 14);
+    document.documentElement.style.setProperty("--left-stack", `${leftPx}px`);
+    document.documentElement.style.setProperty("--right-stack", `${rightPx}px`);
+  }
+
+  function updateDockUI() {
+    if (state.singleMode) {
+      dockScrubber.max = String(TOTAL_FACES - 1);
+      dockScrubber.value = String(state.faceIndex);
+      const face = ALL_FACES[state.faceIndex];
+      dockStatus.textContent = face.pageNum ? `Page ${face.pageNum} / 150` : face.label;
+      btnPrev.disabled = state.faceIndex <= 0;
+      btnNext.disabled = state.faceIndex >= TOTAL_FACES - 1;
+    } else {
+      dockScrubber.max = String(MAX_SPREAD);
+      dockScrubber.value = String(state.spreadIndex);
+      const pair = getSpreadFaces(state.spreadIndex);
+      if (state.spreadIndex === 0) {
+        dockStatus.textContent = "Front Cover";
+      } else if (state.spreadIndex === MAX_SPREAD) {
+        dockStatus.textContent = "Back Cover";
+      } else if (pair.left && pair.left.pageNum && pair.right && pair.right.pageNum) {
+        dockStatus.textContent = `pp. ${pair.left.pageNum}–${pair.right.pageNum} / 150`;
+      } else if (pair.right && pair.right.pageNum) {
+        dockStatus.textContent = `Page ${pair.right.pageNum} / 150`;
+      } else if (pair.left && pair.left.pageNum) {
+        dockStatus.textContent = `Page ${pair.left.pageNum} / 150`;
+      } else {
+        dockStatus.textContent = "ash & iron";
+      }
+      btnPrev.disabled = state.spreadIndex <= 0;
+      btnNext.disabled = state.spreadIndex >= MAX_SPREAD;
+    }
+    updatePaperStacks();
+  }
+
+  function renderStaticView() {
+    if (state.singleMode) {
+      physicalBook.classList.remove("state-closed-front", "state-closed-back");
+      slotLeft.classList.add("is-empty");
+      slotRight.classList.remove("is-empty");
+      const face = ALL_FACES[state.faceIndex];
+      rightScaler.innerHTML = face ? face.html : "";
+    } else {
+      physicalBook.classList.toggle("state-closed-front", state.spreadIndex === 0);
+      physicalBook.classList.toggle("state-closed-back", state.spreadIndex === MAX_SPREAD);
+      const pair = getSpreadFaces(state.spreadIndex);
+      if (pair.left) {
+        slotLeft.classList.remove("is-empty");
+        leftScaler.innerHTML = pair.left.html;
+      } else {
+        slotLeft.classList.add("is-empty");
+        leftScaler.innerHTML = "";
+      }
+      if (pair.right) {
+        slotRight.classList.remove("is-empty");
+        rightScaler.innerHTML = pair.right.html;
+      } else {
+        slotRight.classList.add("is-empty");
+        rightScaler.innerHTML = "";
+      }
+    }
+    updateDockUI();
+  }
+
+  /* Realistic 3D Page-Turning Flip Animation */
+  function flipForward() {
+    if (state.isAnimating) return;
+
+    if (state.singleMode) {
+      if (state.faceIndex >= TOTAL_FACES - 1) return;
+      state.isAnimating = true;
+      playPaperFlipSound();
+
+      const currentFace = ALL_FACES[state.faceIndex];
+      const nextFace = ALL_FACES[state.faceIndex + 1];
+
+      // Put destination face underneath
+      rightScaler.innerHTML = nextFace.html;
+
+      const leaf = document.createElement("div");
+      leaf.className = "flip-leaf";
+      leaf.style.transform = "rotateY(0deg)";
+      leaf.innerHTML = `
+        <div class="leaf-face face-front side-right">
+          <div class="page-scaler">${currentFace.html}</div>
+          <div class="leaf-lighting" style="opacity: 0;"></div>
+        </div>
+      `;
+      flipLayer.innerHTML = "";
+      flipLayer.appendChild(leaf);
+      shadowRight.style.opacity = "0.75";
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          leaf.style.transition = "transform 0.56s cubic-bezier(0.58, 0.04, 0.25, 1), opacity 0.56s ease";
+          leaf.style.transform = "rotateY(-118deg)";
+          leaf.style.opacity = "0";
+          const light = leaf.querySelector(".leaf-lighting");
+          if (light) light.style.opacity = "1";
+          shadowRight.style.opacity = "0";
+        });
+      });
+
+      setTimeout(() => {
+        state.faceIndex += 1;
+        flipLayer.innerHTML = "";
+        state.isAnimating = false;
+        renderStaticView();
+      }, 570);
+      return;
+    }
+
+    // 2-Page Spread Mode Realistic Double-Sided Leaf Flip
+    if (state.spreadIndex >= MAX_SPREAD) return;
+    state.isAnimating = true;
+    playPaperFlipSound();
+
+    const fromSpread = state.spreadIndex;
+    const toSpread = fromSpread + 1;
+    const fromPair = getSpreadFaces(fromSpread);
+    const toPair = getSpreadFaces(toSpread);
+
+    // Reveal the new right page underneath the lifting sheet
+    if (toPair.right) {
+      slotRight.classList.remove("is-empty");
+      rightScaler.innerHTML = toPair.right.html;
+    } else {
+      slotRight.classList.add("is-empty");
+      rightScaler.innerHTML = "";
+    }
+
+    // Shift book center smoothly if opening front cover or closing back cover
+    physicalBook.classList.toggle("state-closed-front", toSpread === 0);
+    physicalBook.classList.toggle("state-closed-back", toSpread === MAX_SPREAD);
+
+    const leaf = document.createElement("div");
+    leaf.className = "flip-leaf";
+    leaf.style.transform = "rotateY(0deg)";
+    leaf.innerHTML = `
+      <div class="leaf-face face-front side-right">
+        <div class="page-scaler">${fromPair.right ? fromPair.right.html : ""}</div>
+        <div class="leaf-lighting"></div>
+      </div>
+      <div class="leaf-face face-back side-left">
+        <div class="page-scaler">${toPair.left ? toPair.left.html : ""}</div>
+        <div class="leaf-lighting"></div>
+      </div>
+    `;
+    flipLayer.innerHTML = "";
+    flipLayer.appendChild(leaf);
+    shadowRight.style.opacity = "0.75";
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        leaf.style.transition = "transform 0.72s cubic-bezier(0.645, 0.045, 0.355, 1)";
+        leaf.style.transform = "rotateY(-180deg)";
+        leaf.querySelectorAll(".leaf-lighting").forEach(el => { el.style.opacity = "0.85"; });
+        shadowRight.style.opacity = "0";
+        if (toSpread < MAX_SPREAD) {
+          setTimeout(() => { shadowLeft.style.opacity = "0.45"; }, 260);
+          setTimeout(() => { shadowLeft.style.opacity = "0"; }, 620);
+        }
+      });
+    });
+
+    setTimeout(() => {
+      state.spreadIndex = toSpread;
+      flipLayer.innerHTML = "";
+      shadowLeft.style.opacity = "0";
+      shadowRight.style.opacity = "0";
+      state.isAnimating = false;
+      renderStaticView();
+    }, 730);
+  }
+
+  function flipBackward() {
+    if (state.isAnimating) return;
+
+    if (state.singleMode) {
+      if (state.faceIndex <= 0) return;
+      state.isAnimating = true;
+      playPaperFlipSound();
+
+      const prevFace = ALL_FACES[state.faceIndex - 1];
+
+      const leaf = document.createElement("div");
+      leaf.className = "flip-leaf";
+      leaf.style.transform = "rotateY(-118deg)";
+      leaf.style.opacity = "0.15";
+      leaf.innerHTML = `
+        <div class="leaf-face face-front side-right">
+          <div class="page-scaler">${prevFace.html}</div>
+          <div class="leaf-lighting" style="opacity: 0.9;"></div>
+        </div>
+      `;
+      flipLayer.innerHTML = "";
+      flipLayer.appendChild(leaf);
+      shadowRight.style.opacity = "0.65";
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          leaf.style.transition = "transform 0.56s cubic-bezier(0.22, 0.85, 0.32, 1), opacity 0.45s ease";
+          leaf.style.transform = "rotateY(0deg)";
+          leaf.style.opacity = "1";
+          const light = leaf.querySelector(".leaf-lighting");
+          if (light) light.style.opacity = "0";
+          shadowRight.style.opacity = "0";
+        });
+      });
+
+      setTimeout(() => {
+        state.faceIndex -= 1;
+        flipLayer.innerHTML = "";
+        state.isAnimating = false;
+        renderStaticView();
+      }, 570);
+      return;
+    }
+
+    // 2-Page Spread Mode Backward Flip
+    if (state.spreadIndex <= 0) return;
+    state.isAnimating = true;
+    playPaperFlipSound();
+
+    const fromSpread = state.spreadIndex;
+    const toSpread = fromSpread - 1;
+    const fromPair = getSpreadFaces(fromSpread);
+    const toPair = getSpreadFaces(toSpread);
+
+    // Reveal the earlier left page underneath
+    if (toPair.left) {
+      slotLeft.classList.remove("is-empty");
+      leftScaler.innerHTML = toPair.left.html;
+    } else {
+      slotLeft.classList.add("is-empty");
+      leftScaler.innerHTML = "";
+    }
+
+    physicalBook.classList.toggle("state-closed-front", toSpread === 0);
+    physicalBook.classList.toggle("state-closed-back", toSpread === MAX_SPREAD);
+
+    const leaf = document.createElement("div");
+    leaf.className = "flip-leaf";
+    leaf.style.transform = "rotateY(-180deg)";
+    leaf.innerHTML = `
+      <div class="leaf-face face-front side-right">
+        <div class="page-scaler">${toPair.right ? toPair.right.html : ""}</div>
+        <div class="leaf-lighting" style="opacity: 0.85;"></div>
+      </div>
+      <div class="leaf-face face-back side-left">
+        <div class="page-scaler">${fromPair.left ? fromPair.left.html : ""}</div>
+        <div class="leaf-lighting" style="opacity: 0.85;"></div>
+      </div>
+    `;
+    flipLayer.innerHTML = "";
+    flipLayer.appendChild(leaf);
+    shadowLeft.style.opacity = "0.75";
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        leaf.style.transition = "transform 0.72s cubic-bezier(0.645, 0.045, 0.355, 1)";
+        leaf.style.transform = "rotateY(0deg)";
+        leaf.querySelectorAll(".leaf-lighting").forEach(el => { el.style.opacity = "0"; });
+        shadowLeft.style.opacity = "0";
+        if (toSpread > 0) {
+          setTimeout(() => { shadowRight.style.opacity = "0.45"; }, 260);
+          setTimeout(() => { shadowRight.style.opacity = "0"; }, 620);
+        }
+      });
+    });
+
+    setTimeout(() => {
+      state.spreadIndex = toSpread;
+      flipLayer.innerHTML = "";
+      shadowLeft.style.opacity = "0";
+      shadowRight.style.opacity = "0";
+      state.isAnimating = false;
+      renderStaticView();
+    }, 730);
+  }
+
+  function jumpToFace(faceIdx, silent) {
+    const clamped = Math.max(0, Math.min(TOTAL_FACES - 1, faceIdx));
+    if (!silent) playPaperFlipSound();
+    if (state.singleMode) {
+      state.faceIndex = clamped;
+    } else {
+      if (clamped === 0) state.spreadIndex = 0;
+      else if (clamped === TOTAL_FACES - 1) state.spreadIndex = MAX_SPREAD;
+      else state.spreadIndex = Math.ceil(clamped / 2);
+    }
+    renderStaticView();
+  }
+
+  function jumpToBookPage(pageNum) {
+    const clampedPage = Math.max(1, Math.min(150, parseInt(pageNum, 10) || 1));
+    // Page 1 is Face 2, Page 150 is Face 151
+    jumpToFace(clampedPage + 1, false);
+    showToast(`Opened Page ${clampedPage}`);
+  }
+
+  /* ==========================================================================
+     EVENT LISTENERS (CLICK, TOC LINKS, TOUCH SWIPE, KEYBOARD, DRAWER, PRINT)
+     ========================================================================== */
+  function handleSlotClick(side, e) {
+    // Allow clickable Table of Contents & Index of First Lines links inside the pages
+    const jumpEl = e.target.closest("[data-jump]");
+    if (jumpEl) {
+      e.stopPropagation();
+      jumpToBookPage(jumpEl.getAttribute("data-jump"));
+      return;
+    }
+
+    if (state.singleMode) {
+      const rect = slotRight.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;
+      if (relX < 0.28) flipBackward();
+      else flipForward();
+    } else {
+      if (side === "left") flipBackward();
+      else flipForward();
+    }
+  }
+
+  slotLeft.addEventListener("click", (e) => handleSlotClick("left", e));
+  slotRight.addEventListener("click", (e) => handleSlotClick("right", e));
+
+  btnPrev.addEventListener("click", flipBackward);
+  btnNext.addEventListener("click", flipForward);
+
+  dockScrubber.addEventListener("input", () => {
+    const val = parseInt(dockScrubber.value, 10) || 0;
+    if (state.singleMode) state.faceIndex = val;
+    else state.spreadIndex = val;
+    renderStaticView();
+  });
+
+  // Touch Swipe Gestures for Mobile & Tablet
+  let touchStartX = 0;
+  let touchStartY = 0;
+  const bookViewport = document.getElementById("book-viewport");
+
+  bookViewport.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  bookViewport.addEventListener("touchend", (e) => {
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx < 0) flipForward();
+      else flipBackward();
+    }
+  }, { passive: true });
+
+  // Keyboard Navigation
+  document.addEventListener("keydown", (e) => {
+    if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+    if (e.key === "ArrowRight" || e.key === " ") {
+      e.preventDefault();
+      flipForward();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      flipBackward();
+    } else if (e.key === "Home") {
+      jumpToFace(0, false);
+    } else if (e.key === "End") {
+      jumpToFace(TOTAL_FACES - 1, false);
+    } else if (e.key === "Escape") {
+      closeDrawer();
+    }
+  });
+
+  // Sound Toggle
+  btnSound.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    btnSound.textContent = soundEnabled ? "🔊" : "🔇";
+    showToast(soundEnabled ? "Page sound on" : "Page sound muted");
+  });
+
+  // Single / Spread Manual Toggle
+  btnLayout.addEventListener("click", () => {
+    state.manualLayoutOverride = true;
+    const nextSingle = !state.singleMode;
+    if (nextSingle) {
+      state.faceIndex = state.spreadIndex === 0 ? 0 : Math.min(TOTAL_FACES - 1, state.spreadIndex * 2);
+    } else {
+      state.spreadIndex = state.faceIndex === 0 ? 0 : Math.min(MAX_SPREAD, Math.ceil(state.faceIndex / 2));
+    }
+    state.singleMode = nextSingle;
+    updateBookScale();
+    showToast(state.singleMode ? "Single-page view" : "2-page spread view");
+  });
+
+  // Slide-out Archive Drawer Controls
+  function openDrawer() {
+    drawer.classList.add("open");
+    drawerBackdrop.classList.add("open");
+  }
+  function closeDrawer() {
+    drawer.classList.remove("open");
+    drawerBackdrop.classList.remove("open");
+  }
+
+  btnDrawer.addEventListener("click", openDrawer);
+  btnCloseDrawer.addEventListener("click", closeDrawer);
+  drawerBackdrop.addEventListener("click", closeDrawer);
+
+  drawer.querySelectorAll("[data-jump-page]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      jumpToBookPage(btn.getAttribute("data-jump-page"));
+      closeDrawer();
+    });
+  });
+
+  drawer.querySelectorAll("[data-face]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      jumpToFace(parseInt(btn.getAttribute("data-face"), 10), false);
+      closeDrawer();
+    });
+  });
+
+  document.getElementById("jump-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("jump-input");
+    const num = parseInt(input.value, 10);
+    if (num >= 1 && num <= 150) {
+      jumpToBookPage(num);
+      input.value = "";
+      closeDrawer();
+    } else {
+      showToast("Enter a page between 1 and 150");
+    }
+  });
+
+  // Paper Theme Switcher
+  drawer.querySelectorAll("[data-theme]").forEach(chip => {
+    chip.addEventListener("click", () => {
+      const theme = chip.getAttribute("data-theme");
+      document.body.classList.remove("theme-white", "theme-night");
+      if (theme === "white") document.body.classList.add("theme-white");
+      if (theme === "night") document.body.classList.add("theme-night");
+      drawer.querySelectorAll("[data-theme]").forEach(c => c.classList.toggle("active", c === chip));
+      showToast(`Paper tone: ${theme}`);
+    });
+  });
+
+  // Print / Save 150-Page PDF
+  document.getElementById("btn-print-pdf").addEventListener("click", () => {
+    const printRoot = document.getElementById("print-book");
+    if (!printRoot.children.length) {
+      const printableFaces = ALL_FACES.filter(f => !f.isEndpaper);
+      printRoot.innerHTML = printableFaces.map(f => f.html).join("");
+    }
+    closeDrawer();
+    setTimeout(() => {
+      try {
+        window.print();
+      } catch (err) {
+        showToast("Use browser Print to save PDF");
+      }
+    }, 250);
+  });
+
+  // Window Resize Listener
+  window.addEventListener("resize", updateBookScale);
+
+  // Initialize Book on Load
+  updateBookScale();
+})();
+</script>
+</body>
+</html>
